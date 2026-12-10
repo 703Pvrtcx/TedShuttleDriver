@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.teampartco',
-  appName: 'Ted DriverApp',
+  appId: 'com.partco.harmonydriver',
+  appName: 'Harmony Driver',
   webDir: 'www',
 
   plugins: {

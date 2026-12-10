@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ted DriverApp</string>
-    <string name="title_activity_main">Ted DriverApp</string>
+    <string name="app_name">Harmony Driver</string>
+    <string name="title_activity_main">Harmony Driver</string>
     <string name="package_name">io.ionic.starter</string>
     <string name="custom_url_scheme">io.ionic.starter</string>
 </resources>

@@ -6,7 +6,7 @@
     "indexes": "firestore.indexes.json"
   },
   "hosting": {
-    "site": "ted-cms-36816",
+    "site": "harmony-driver",
     "public": "www",
     "ignore": [
       "firebase.json",
