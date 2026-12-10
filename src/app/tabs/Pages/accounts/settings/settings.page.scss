@@ -1,0 +1,29 @@
+.page-shell {
+  --background: var(--app-surface);
+  color: var(--app-text);
+}
+
+ion-toolbar {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+ion-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.settings-card {
+  width: min(100% - 24px, 620px);
+  margin: 18px auto 0;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: var(--app-shadow-card);
+}
+
+ion-item {
+  --background: var(--app-card);
+  --color: var(--app-text);
+}

@@ -1,0 +1,84 @@
+<!-- <ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/welcome"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Create account</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content [fullscreen]="true" class="auth-content">
+  <main class="auth-shell">
+    <div class="auth-intro">
+      <p class="eyebrow">{{ appName }}</p>
+      <h1>Join the team</h1>
+      <p>Create your driver account to receive assigned trips.</p>
+    </div>
+
+    <ion-card class="auth-card">
+      <ion-card-content>
+        <form [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Full name" label-placement="stacked" formControlName="fullName" autocomplete="name" placeholder="Your full name" [disabled]="isSubmitting"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls.fullName.invalid && registerForm.controls.fullName.touched">
+            <small>{{ registerForm.controls.fullName.hasError('required') ? 'Full name is required.' : 'Use at least 3 characters.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Email" label-placement="stacked" formControlName="email" type="email" autocomplete="email" placeholder="you@example.com" [disabled]="isSubmitting"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls.email.invalid && registerForm.controls.email.touched">
+            <small>{{ registerForm.controls.email.hasError('required') ? 'Email is required.' : 'Enter a valid email.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Phone number" label-placement="stacked" formControlName="phone" type="tel" autocomplete="tel" placeholder="10 digit phone number" [disabled]="isSubmitting"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls.phone.invalid && registerForm.controls.phone.touched">
+            <small>{{ registerForm.controls.phone.hasError('required') ? 'Phone number is required.' : 'Enter at least 10 digits.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Password" label-placement="stacked" formControlName="password" [type]="showPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="At least 8 characters" [disabled]="isSubmitting"></ion-input>
+            <!-- <ion-button fill="clear" slot="end" type="button" (click)="togglePasswordVisibility()">{{ showPassword ? 'Hide' : 'Show' }}</ion-button> -->
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls.password.invalid && registerForm.controls.password.touched">
+            <small>{{ registerForm.controls.password.hasError('required') ? 'Password is required.' : 'Password must be at least 8 characters.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Confirm password" label-placement="stacked" formControlName="confirmPassword" [type]="showConfirmPassword ? 'text' : 'password'" autocomplete="new-password" placeholder="Repeat your password" [disabled]="isSubmitting"></ion-input>
+            <!-- <ion-button fill="clear" slot="end" type="button" (click)="toggleConfirmPasswordVisibility()">{{ showConfirmPassword ? 'Hide' : 'Show' }}</ion-button> -->
+          </ion-item>
+          <ion-text color="danger" *ngIf="(registerForm.controls.confirmPassword.invalid || registerForm.hasError('passwordMismatch')) && registerForm.controls.confirmPassword.touched">
+            <small>{{ registerForm.controls.confirmPassword.hasError('required') ? 'Please confirm your password.' : 'Passwords do not match.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="terms-item">
+            <ion-checkbox formControlName="terms" slot="start" [disabled]="isSubmitting"></ion-checkbox>
+            <ion-label>I agree to the Terms and Conditions.</ion-label>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls.terms.invalid && registerForm.controls.terms.touched">
+            <small>You must accept the Terms and Conditions.</small>
+          </ion-text>
+
+          <ion-text color="danger" class="form-message" *ngIf="errorMessage">
+            <p>{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-button expand="block" type="submit" class="submit-button" [disabled]="registerForm.invalid || isSubmitting">
+            @if (isSubmitting) {
+              <ion-spinner slot="start" name="crescent"></ion-spinner>
+              Creating account...
+            } @else {
+              Create account
+            }
+          </ion-button>
+        </form>
+
+        <p class="switch-auth">Already have an account? <a routerLink="/login">Sign in</a></p>
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>

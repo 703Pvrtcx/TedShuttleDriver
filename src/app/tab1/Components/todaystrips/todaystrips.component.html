@@ -1,0 +1,62 @@
+  <section>
+
+      <div class="section-header">
+        <h3>Today's Trips</h3>
+
+        <ion-button fill="clear" routerLink="/home/trips" class="view-all-button">
+          View All
+        </ion-button>
+      </div>
+
+      <div *ngIf="isLoading" class="ion-padding ion-text-center" role="status" aria-label="Loading today's trips">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+      <div *ngIf="!isLoading" class="today-progress-card">
+        <div class="today-progress-heading">
+          <div>
+            <span>Today's progress</span>
+            <strong>{{ completedTrips }} of {{ totalTrips }} completed</strong>
+          </div>
+          <strong>{{ completionPercentage }}%</strong>
+        </div>
+        <div class="today-progress-track" role="progressbar" [attr.aria-valuenow]="completionPercentage" aria-valuemin="0" aria-valuemax="100">
+          <div class="today-progress-fill" [style.width.%]="completionPercentage"></div>
+        </div>
+        <div class="today-progress-values">
+          <span>{{ pendingTrips }} pending</span>
+          <span>{{ activeTrips }} active</span>
+          <span>{{ totalTrips }} total</span>
+        </div>
+      </div>
+
+
+      <ng-container *ngIf="!isLoading">
+        <div
+          *ngFor="let trip of todayTrips"
+          class="mini-trip-card"
+          (click)="viewTripDetails(trip.id)">
+
+        <div class="time">
+          <small class="trip-date">{{ trip.date | date: 'dd MMM yyyy' }}</small>
+          <strong>{{ trip.time }}</strong>
+          <span>Today</span>
+        </div>
+
+        <div class="mini-route">
+          <strong>{{ trip.route }}</strong>
+          <span>{{ trip.passenger }}</span>
+        </div>
+
+        <div class="mini-action">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+
+        </div>
+        <div *ngIf="todayTrips.length === 0" class="list-empty-state">
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          <h2>No trips today</h2>
+          <p>Trips scheduled for today will appear here.</p>
+        </div>
+      </ng-container>
+
+    </section>

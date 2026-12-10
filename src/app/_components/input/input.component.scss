@@ -1,0 +1,36 @@
+.custom-input {
+  height: 44px;
+  background: var(--app-input, #fff);
+  border: 1px solid var(--color-secondary);
+  border-radius: 16px;
+  display: flex;
+  font-size: 14px;
+  padding: 4px 2px;
+  margin: 15px 0px;
+  color: var(--text-color);
+}
+
+.custom-input:hover {
+  border: 1px solid var(--color-primary);
+}
+
+.input-icon {
+  font-size: 20px;
+  --margin-left: -18px;
+  color: var(--color-secondary);
+}
+
+:host-context(body.dark-mode) .custom-input {
+  --background: #3c485d;
+  --border-color: #46546a;
+  --color: #f5f7fa;
+  background: #3c485d;
+  border-color: #46546a;
+
+}
+
+:host-context(body.dark-mode) ion-input {
+  --color: #f5f7fa;
+  --placeholder-color: #b9c0cc;
+}
+

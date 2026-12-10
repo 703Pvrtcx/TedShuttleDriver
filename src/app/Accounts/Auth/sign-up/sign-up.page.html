@@ -1,0 +1,114 @@
+<div class="auth-wrapper">
+  <ion-header class="ion-no-border auth-header">
+    <ion-toolbar class="mt-4 auth-toolbar">
+      <ion-buttons slot="start" class="auth-buttons">
+        <ion-back-button defaultHref="/home"></ion-back-button>
+      </ion-buttons>
+      <ion-title class="auth-title">Sign up</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-no-padding ion-no-margin auth-content">
+    <ion-card class="auth-card ion-no-padding ion-no-margin">
+      <ion-card-content class="auth-card-content">
+        <h2 class="auth-heading">Welcome to Letlhabile Health Care</h2>
+        <p class="auth-subtext">
+          Register to Explore the future of banking and finance
+        </p>
+
+        <div class="auth-logo">
+          <img src="./../../assets/logo.png" alt="My SVG" width="100" />
+        </div>
+        <form [formGroup]="registerForm" (ngSubmit)="submitRegister()">
+          <!-- displayName -->
+          <app-input
+            formControlName="displayName"
+            type="text"
+            placeholder="Full Name"
+            icon="person-outline"
+          ></app-input>
+          <p
+            color="danger"
+            *ngIf="registerForm.get('displayName')?.invalid && (registerForm.get('displayName')?.dirty || registerForm.get('displayName')?.touched)"
+          >
+            <small
+              *ngIf="registerForm.get('displayName')?.errors?.['required']"
+            >
+              displayName is required.
+            </small>
+            <small
+              *ngIf="registerForm.get('displayName')?.errors?.['minlength']"
+            >
+              displayName must be at least 3 characters.
+            </small>
+          </p>
+          <app-input
+            formControlName="email"
+            type="email"
+            placeholder="Email"
+            icon="mail-outline"
+          ></app-input>
+          <p
+            color="danger"
+            *ngIf="registerForm.get('email')?.invalid && (registerForm.get('email')?.dirty || registerForm.get('email')?.touched)"
+          >
+            <small *ngIf="registerForm.get('email')?.errors?.['required']"
+              >Email is required.</small
+            >
+            <small *ngIf="registerForm.get('email')?.errors?.['email']"
+              >Please enter a valid email.</small
+            >
+          </p>
+
+          <app-input
+            formControlName="password"
+            [type]="showPassword ? 'text' : 'password'"
+            [icon]="showPassword ? 'eye-outline' : 'eye-off-outline'"
+            placeholder="Password"
+            (iconClick)="togglePasswordVisibility()"
+          ></app-input>
+          <p
+            color="danger"
+            *ngIf="registerForm.get('password')?.invalid && (registerForm.get('password')?.dirty || registerForm.get('password')?.touched)"
+          >
+            <small *ngIf="registerForm.get('password')?.errors?.['required']"
+              >Password is required.</small
+            >
+            <small *ngIf="registerForm.get('password')?.errors?.['minlength']"
+              >Password must be at least 6 characters.</small
+            >
+          </p>
+          <!-- 
+          <ion-item lines="none" class="auth-terms-item">
+            <ion-checkbox formControlName="terms" slot="start"></ion-checkbox>
+            <ion-label>
+              By creating an account you agree to our
+              <ion-text class="auth-terms-link" color="primary"
+                >Terms and Conditions</ion-text
+              >
+            </ion-label>
+          </ion-item> -->
+          <!-- <ion-text
+            color="danger"
+            *ngIf="registerForm.get('terms')?.invalid && (registerForm.get('terms')?.dirty || registerForm.get('terms')?.touched)"
+          >
+            <small>You must accept the Terms and Conditions.</small>
+          </ion-text> -->
+
+          <ion-button
+            type="submit"
+            shape="round"
+            expand="block"
+            class="auth-btn"
+            [disabled]="registerForm.invalid"
+          >
+            Sign Up
+          </ion-button>
+        </form>
+        <div class="auth-signup-text">
+          Have an account? <a routerLink="/sign-in">Sign In</a>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</div>

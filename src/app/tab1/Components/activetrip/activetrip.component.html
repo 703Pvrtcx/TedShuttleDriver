@@ -1,0 +1,104 @@
+ <div *ngIf="isLoading" class="ion-padding ion-text-center" role="status" aria-label="Loading active trip">
+   <ion-spinner name="crescent"></ion-spinner>
+ </div>
+ <section *ngIf="!isLoading && activeTrip">
+
+      <div class="section-header">
+        <h3>Active Trip</h3>
+
+        <span class="active-badge">
+          <span></span>
+          On Trip
+        </span>
+      </div>
+
+
+      <div class="trip-card active-trip">
+
+        <div class="trip-header">
+
+          <div>
+            <span class="trip-type">
+              {{ activeTrip.tripType }}
+            </span>
+
+            <small class="trip-date">{{ activeTrip.date | date: 'dd MMM yyyy' }}</small>
+            <h2>{{ activeTrip.time }}</h2>
+          </div>
+
+          <div class="trip-status">
+            ACTIVE
+          </div>
+
+        </div>
+
+
+        <div class="route">
+
+          <div class="route-line">
+
+            <div class="route-dot pickup"></div>
+
+            <div class="line"></div>
+
+            <div class="route-dot destination"></div>
+
+          </div>
+
+
+          <div class="route-details">
+
+            <div>
+              <span>Pick Up</span>
+              <strong>{{ activeTrip.pickup }}</strong>
+            </div>
+
+            <div>
+              <span>Drop Off</span>
+              <strong>{{ activeTrip.dropoff }}</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="passenger">
+
+          <!-- <ion-avatar>
+            <img
+              src="assets/images/"
+              alt="Passenger"
+            />
+          </ion-avatar> -->
+
+          <div>
+            <span>Passenger</span>
+            <strong>{{ activeTrip.passenger }}</strong>
+          </div>
+
+          <ion-button fill="clear">
+            <ion-icon
+              slot="icon-only"
+              name="call-outline">
+            </ion-icon>
+          </ion-button>
+
+        </div>
+        <ion-button
+          expand="block"
+          class="view-trip-button"
+          (click)="viewTripDetails(activeTrip.id)"
+          >
+          View Trip
+
+          <ion-icon
+            slot="end"
+            name="arrow-forward-outline">
+          </ion-icon>
+
+        </ion-button>
+
+      </div>
+
+    </section>

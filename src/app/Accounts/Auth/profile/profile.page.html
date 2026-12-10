@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="container mt-5">
+    <div *ngIf="user$ | async as user; else guest">
+      <div class="auth-logo text-center mb-4">
+        <img
+          [src]="user.photoURL || './../../assets/person.jpg'"
+          alt="My SVG"
+          width="100"
+        />
+      </div>
+      <p><strong>Name:</strong> {{ user.displayName || 'No name set' }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>UID:</strong> {{ user.uid }}</p>
+      <ion-chip color="primary" mode="ios" outline="true">
+        <ion-label>{{user.emailVerified?'Verified':'Not Verified'}}</ion-label>
+      </ion-chip>
+      <pre>
+        <!-- {{ user | json }} -->
+      </pre>
+
+      <ion-button
+        class="btn btn-danger"
+        type="submit"
+        shape="round"
+        expand="block"
+        class="auth-btn"
+        (click)="authService.logout()"
+        color="danger"
+      >
+        Logout
+      </ion-button>
+      <ion-button
+        class="btn btn-danger"
+        type="submit"
+        shape="round"
+        expand="block"
+        class="auth-btn"
+        routerLink="/dashboard"
+        color="primary"
+      >
+        Dashboard
+      </ion-button>
+    </div>
+
+    <ng-template #guest>
+      <p>You are not logged in.</p>
+    </ng-template>
+  </div>
+</ion-content>

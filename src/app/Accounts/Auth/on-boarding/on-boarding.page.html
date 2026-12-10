@@ -1,0 +1,271 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Account Setup</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-no-padding">
+  <!-- Stepper Header -->
+  <div class="stepper-container">
+    <div
+      class="step"
+      *ngFor="let step of steps; let i = index"
+      [class.active]="i === currentStep"
+      [class.completed]="i < currentStep +1"
+    >
+      <div class="circle">{{ i + 1 }}</div>
+      <div class="label">{{ step.label }}</div>
+      <div *ngIf="i < steps.length - 1" class="line"></div>
+    </div>
+  </div>
+
+  <!-- Stepper Body -->
+  <div class="step-content">
+    <ng-container [ngSwitch]="currentStep">
+      <div *ngSwitchCase="0">
+        <ion-card>
+          <ion-card-title>Step 1: Account Created</ion-card-title>
+          <ion-text color="primary">
+            <p class="ion-text-start">
+              Your account has been successfully created!
+            </p>
+          </ion-text>
+          <ion-card-subtitle class="ion-text-center ion-margin-vertical"
+            >What's next?
+          </ion-card-subtitle>
+          <p class="ion-text-start ion-margin-vertical ion-padding-bottom">
+            Let’s complete your profile so we can personalize your experience
+            and get you started.
+          </p>
+          <ion-button expand="block" shape="round" (click)="nextStep()"
+            >Continue</ion-button
+          >
+        </ion-card>
+      </div>
+
+      <div *ngSwitchCase="1">
+        <ion-card class="ion-text-start">
+          <ion-card-title>
+            <h2>Step 2: Complete your information.</h2>
+          </ion-card-title>
+          <ion-text>
+            <p class="ion-text-start">
+              Please provide your full name and phone number.
+            </p>
+          </ion-text>
+
+          <form [formGroup]="profileInfo" (ngSubmit)="onSubmit()">
+            <ion-label> Choose Role {{selectedRole}}</ion-label>
+            <!-- Role Selection -->
+            <ion-item>
+              <ion-select
+                label-placement="none"
+                label="Select Role"
+                (ionChange)="onRoleChange($event)"
+              >
+                <ion-select-option
+                  *ngFor="let role of roles"
+                  [value]="role.key"
+                >
+                  {{ role.label }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">{{ getErrorMessage('role') }}</ion-text>
+
+            <!-- Common Fields -->
+            <ion-item>
+              <ion-input formControlName="name" placeholder="Name"></ion-input>
+            </ion-item>
+            <ion-text color="danger">{{ getErrorMessage('name') }}</ion-text>
+
+            <ion-item>
+              <ion-input
+                formControlName="surname"
+                placeholder="Surname"
+              ></ion-input>
+            </ion-item>
+            <ion-text color="danger">{{ getErrorMessage('surname') }}</ion-text>
+
+            <ion-item>
+              <ion-select
+                formControlName="gender"
+                label-placement="none"
+                label="Select Gender"
+              >
+                <ion-select-option value="male">Male</ion-select-option>
+                <ion-select-option value="female">Female</ion-select-option>
+                <ion-select-option value="other">Other</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">{{ getErrorMessage('gender') }}</ion-text>
+
+            <ion-item>
+              <ion-input
+                placeholder="Address"
+                formControlName="address"
+              ></ion-input>
+            </ion-item>
+            <ion-text color="danger">{{ getErrorMessage('address') }}</ion-text>
+
+            <ion-item>
+              <ion-input
+                formControlName="contactNumber"
+                placeholder="Contact Number"
+                type="tel"
+              ></ion-input>
+            </ion-item>
+            <ion-text color="danger"
+              >{{ getErrorMessage('contactNumber') }}</ion-text
+            >
+
+            <!-- Doctor Fields -->
+            <div *ngIf="selectedRole === 'doctor'">
+              <ion-item>
+                <ion-input
+                  formControlName="specialization"
+                  placeholder="Specialization"
+                ></ion-input>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('specialization') }}</ion-text
+              >
+
+              <ion-item>
+                <ion-input
+                  formControlName="licenseNumber"
+                  placeholder="License Number"
+                ></ion-input>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('licenseNumber') }}</ion-text
+              >
+            </div>
+
+            <!-- Nurse Fields -->
+
+            <div *ngIf="selectedRole === 'nurse'">
+              <ion-item>
+                <ion-input
+                  formControlName="department"
+                  placeholder="Department"
+                ></ion-input>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('department') }}</ion-text
+              >
+            </div>
+
+            <!-- Patient Fields -->
+            <div *ngIf="selectedRole === 'patient'">
+              <ion-item>
+                <ion-datetime
+                  displayFormat="YYYY-MM-DD"
+                  formControlName="dateOfBirth"
+                  placeholder="Date of Birth"
+                ></ion-datetime>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('dateOfBirth') }}</ion-text
+              >
+
+              <ion-item>
+                <ion-textarea
+                  formControlName="medicalHistory"
+                  placeholder="Medical History"
+                ></ion-textarea>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('medicalHistory') }}</ion-text
+              >
+            </div>
+
+            <!-- Admin Fields -->
+            <div *ngIf="selectedRole === 'admin'">
+              <ion-item>
+                <ion-input
+                  formControlName="adminCode"
+                  placeholder="Admin Code"
+                ></ion-input>
+              </ion-item>
+              <ion-text color="danger"
+                >{{ getErrorMessage('adminCode') }}</ion-text
+              >
+            </div>
+            <ion-button
+              type="submit"
+              shape="round"
+              expand="block"
+              class="submit-btn"
+              [disabled]="profileInfo.invalid"
+            >
+              Continue
+            </ion-button>
+          </form>
+
+          <!-- <form [formGroup]="profileInfo" (ngSubmit)="submit()">
+            <app-input
+              formControlName="email"
+              type="email"
+              placeholder="Email"
+              icon="mail-outline"
+            ></app-input>
+            <ion-text
+              color="danger"
+              *ngIf="profileInfo.get('email')?.invalid && (profileInfo.get('email')?.dirty || profileInfo.get('email')?.touched)"
+            >
+              <small *ngIf="profileInfo.get('email')?.errors?.['required']"
+                >Email is required.</small
+              >
+              <small *ngIf="profileInfo.get('email')?.errors?.['email']"
+                >Please enter a valid email.</small
+              >
+            </ion-text>
+            <app-input
+              formControlName="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [icon]="showPassword ? 'eye-outline' : 'eye-off-outline'"
+              placeholder="Password"
+              (iconClick)="togglePasswordVisibility()"
+            ></app-input>
+            <ion-text
+              color="danger"
+              *ngIf="profileInfo.get('password')?.invalid && (profileInfo.get('password')?.dirty || profileInfo.get('password')?.touched)"
+            >
+              <small *ngIf="profileInfo.get('password')?.errors?.['required']"
+                >Password is required.</small
+              >
+              <small *ngIf="profileInfo.get('password')?.errors?.['minlength']"
+                >Password must be at least 6 characters.</small
+              >
+            </ion-text>
+
+            <ion-button
+              type="submit"
+              shape="round"
+              expand="block"
+              class="submit-btn"
+              [disabled]="profileInfo.invalid"
+            >
+              Continue
+            </ion-button>
+          </form> -->
+        </ion-card>
+      </div>
+
+      <div *ngSwitchCase="2">
+        <h3>Step 3: Verification</h3>
+        <p>Please verify your information.</p>
+        <ion-button expand="block" (click)="nextStep()">Finish</ion-button>
+      </div>
+
+      <div *ngSwitchCase="3">
+        <h3>Step 4: Complete</h3>
+        <p>All steps done!</p>
+        <ion-button expand="block" color="success" routerLink="/dashboard">
+          Go to Dashboard
+        </ion-button>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

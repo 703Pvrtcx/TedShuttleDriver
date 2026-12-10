@@ -1,0 +1,241 @@
+.accounts-page {
+  --background: var(--app-surface);
+  color: var(--app-text);
+}
+
+ion-toolbar {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+ion-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+ion-button {
+  font-weight: 600;
+  text-transform: none;
+}
+
+.accounts-shell {
+  width: min(100% - 24px, 680px);
+  margin: 0 auto;
+  padding: 18px 0 32px;
+}
+
+.profile-card {
+  margin: 0 0 16px;
+  border-radius: 14px;
+  box-shadow: var(--app-shadow-card);
+  border: 1px solid var(--app-border);
+  background: var(--app-card);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-secondary));
+  color: var(--ion-color-primary-contrast, #ffffff);
+  font-weight: 700;
+}
+
+.profile-copy h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--app-text);
+}
+
+.profile-copy p {
+  margin: 4px 0 0;
+  color: var(--app-text-muted);
+}
+
+.account-section-nav {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.account-link-card {
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card);
+  box-shadow: var(--app-shadow-card);
+}
+
+.account-link-card ion-card-content {
+  padding: 0;
+}
+
+.account-link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+}
+
+.account-link-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(216, 184, 80, 0.12);
+  color: var(--ion-color-primary, #d8b850);
+}
+
+.account-link-copy {
+  flex: 1;
+}
+
+.account-link-copy h3 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.account-link-copy p {
+  margin: 4px 0 0;
+  color: var(--app-text-muted);
+  font-size: 0.8rem;
+}
+
+.account-link-row ion-icon:last-child {
+  color: var(--app-text-muted);
+}
+
+.account-content-panel {
+  background: var(--app-card, #ffffff);
+  border: 1px solid var(--app-border, #e5e7eb);
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: var(--app-shadow-card);
+}
+
+.save-button {
+  margin-top: 12px;
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}
+
+.mini-card {
+  margin: 0 0 10px;
+  border-radius: 12px;
+  box-shadow: none;
+  border: 1px solid var(--app-border, #e5e7eb);
+  background: var(--app-card, #ffffff);
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--app-text, #1f2937);
+}
+
+.card-meta {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--app-text-muted, #6b7280);
+}
+
+.default-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(216, 184, 80, 0.16);
+  color: var(--ion-color-primary, #d8b850);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.form-block {
+  margin-top: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: rgba(216, 184, 80, 0.08);
+  text-align: center;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--app-text-muted, #6b7280);
+  margin-bottom: 4px;
+}
+
+.stat-box strong {
+  font-size: 1rem;
+  color: var(--app-text, #1f2937);
+}
+
+.export-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.trip-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.trip-item h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--app-text, #1f2937);
+}
+
+.trip-item p {
+  margin: 4px 0 0;
+  color: var(--app-text-muted, #6b7280);
+  font-size: 0.78rem;
+}
+
+.trip-amount {
+  color: var(--ion-color-primary, #d8b850);
+  font-weight: 700;
+}
+
+.logout-button {
+  margin-top: 18px;
+  --background: var(--ion-color-secondary);
+  --color: #ffffff;
+}

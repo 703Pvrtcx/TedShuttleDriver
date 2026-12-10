@@ -1,0 +1,85 @@
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+
+  &.offline {
+    .status-icon {
+      background: #f3f4f6;
+
+      ion-icon {
+        color: #6b7280;
+      }
+    }
+  }
+}
+
+.status-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ecfdf3;
+
+  ion-icon {
+    font-size: 23px;
+    color: #16a34a;
+  }
+}
+
+.status-text {
+  flex: 1;
+
+  span {
+    display: block;
+    font-size: 11px;
+    color: #8a8f98;
+  }
+
+  strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 15px;
+  }
+}
+
+:host-context(body.dark-mode) .status-card {
+  background: #202b3d;
+  border: 1px solid #46546a;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.24);
+}
+
+:host-context(body.dark-mode) .status-icon {
+  background: #3c485d;
+
+  ion-icon {
+    color: #dfbd4d;
+  }
+}
+
+:host-context(body.dark-mode) .status-text {
+  span {
+    color: #b9c0cc;
+  }
+
+  strong {
+    color: #f5f7fa;
+  }
+}
+
+:host-context(body.dark-mode) .status-card.offline {
+  .status-icon {
+    background: #3c485d;
+
+    ion-icon {
+      color: #b9c0cc;
+    }
+  }
+}

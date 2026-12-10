@@ -1,0 +1,82 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/accounts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Bank accounts</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-shell">
+  <div class="content-card">
+    <div class="list-heading">
+      <div>
+        <p class="eyebrow">Payout methods</p>
+        <h2>Your bank accounts</h2>
+      </div>
+      <ion-button size="small" class="add-button" (click)="openAddModal()" [disabled]="isSubmitting || deletingId !== null">+ Add</ion-button>
+    </div>
+
+    @if (isLoading) {
+      <div class="ion-padding ion-text-center" role="status" aria-label="Loading bank accounts">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    } @else if (errorMessage) {
+      <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+    } @else if (bankAccounts.length === 0) {
+      <div class="list-empty-state">
+        <ion-icon name="card-outline" aria-hidden="true"></ion-icon>
+        <h2>No bank accounts yet</h2>
+        <p>Add a payout account to see it here.</p>
+      </div>
+    }
+    <ion-list class="account-list">
+    @if (!isLoading) {
+    @for (account of bankAccounts; track account.id) {
+      <ion-card class="mini-card">
+        <ion-card-content>
+          <div class="item-row">
+            <div>
+              <div class="card-title">{{ account.bankName }}</div>
+              <div class="card-meta">{{ account.accountName }} · {{ account.accountNumber }}</div>
+            </div>
+            @if (account.isDefault) {
+              <span class="default-tag">Default</span>
+            }
+          </div>
+
+          <div class="card-actions">
+            <ion-button fill="clear" size="small" (click)="setDefaultBankAccount(account.id)" [disabled]="account.isDefault || isSubmitting || deletingId !== null">
+              {{ isSubmitting && !account.isDefault ? 'Updating...' : 'Mark default' }}
+            </ion-button>
+              <ion-button fill="clear" size="small" (click)="openEditModal(account)" [disabled]="isSubmitting || deletingId !== null">Edit</ion-button>
+              <ion-button fill="clear" color="danger" size="small" (click)="confirmDelete(account)" [disabled]="isSubmitting || deletingId !== null">
+              {{ deletingId === account.id ? 'Deleting...' : 'Delete' }}
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+    }
+    </ion-list>
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="onModalDidDismiss()">
+  <ng-template>
+    <ion-header><ion-toolbar><ion-title>{{ editingId === null ? 'Add bank account' : 'Edit bank account' }}</ion-title><ion-buttons slot="end"><ion-button (click)="closeModal()" [disabled]="isSubmitting">Cancel</ion-button></ion-buttons></ion-toolbar></ion-header>
+    <ion-content class="page-shell modal-content">
+      <div class="content-card form-block">
+        @if (errorMessage) {
+          <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+        }
+        <ion-item><ion-label position="stacked">Bank name</ion-label><ion-input [(ngModel)]="bankDraft.bankName" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Account name</ion-label><ion-input [(ngModel)]="bankDraft.accountName" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Account number</ion-label><ion-input [(ngModel)]="bankDraft.accountNumber" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-button expand="block" class="save-button" (click)="saveBankAccount()" [disabled]="isSubmitting || deletingId !== null">
+          {{ isSubmitting ? (editingId === null ? 'Submitting...' : 'Updating...') : (editingId === null ? 'Add account' : 'Update account') }}
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

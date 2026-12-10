@@ -1,0 +1,58 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/accounts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My trips</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-shell">
+  @if (isLoading) {
+    <div class="ion-padding ion-text-center" role="status" aria-label="Loading completed trips">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  } @else if (errorMessage) {
+    <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+  } @else {
+  <div class="content-card">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>Week</span>
+        <strong>R{{ getTripTotal('week') }}</strong>
+      </div>
+      <div class="stat-box">
+        <span>Month</span>
+        <strong>R{{ getTripTotal('month') }}</strong>
+      </div>
+      <div class="stat-box">
+        <span>Year</span>
+        <strong>R{{ getTripTotal('year') }}</strong>
+      </div>
+    </div>
+
+    <div class="export-row">
+      <ion-button fill="outline" (click)="exportTrips('week')">Export week</ion-button>
+      <ion-button fill="outline" (click)="exportTrips('month')">Export month</ion-button>
+      <ion-button fill="outline" (click)="exportTrips('year')">Export year</ion-button>
+    </div>
+
+    @if (completedTrips.length === 0) {
+      <div class="list-empty-state">
+        <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+        <h2>No completed trips yet</h2>
+        <p>Your completed trips will appear here.</p>
+      </div>
+    }
+    @for (trip of completedTrips; track trip.id) {
+      <ion-item lines="full" class="trip-item">
+        <ion-label>
+          <h3>{{ trip.route }}</h3>
+          <p>{{ trip.date }}</p>
+        </ion-label>
+        <span slot="end" class="trip-amount">R{{ trip.driverValue }}</span>
+      </ion-item>
+    }
+  </div>
+  }
+</ion-content>

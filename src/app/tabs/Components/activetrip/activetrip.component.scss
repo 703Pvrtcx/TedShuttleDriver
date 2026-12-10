@@ -1,0 +1,44 @@
+ion-grid {
+  --ion-grid-padding: 10px;
+   --border: 1px solid #ccc;
+  ion-row {
+   --border: 1px solid #ccc;
+    --ion-grid-padding: 10px;
+    ion-col {
+      --ion-grid-padding: 10px;
+      
+    }
+  }
+}
+
+.trip-locations,
+.trip-meta {
+  min-width: 0;
+}
+
+.trip-locations ion-label {
+  display: block;
+  min-width: 0;
+}
+
+.location {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vip-badge,
+.emergency-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+}
+
+.vip-badge ion-icon,
+.emergency-badge ion-icon {
+  font-size: 15px;
+}

@@ -1,0 +1,129 @@
+.auth-content {
+  --background: var(--app-surface);
+}
+
+.auth-shell {
+  width: min(100% - 32px, 520px);
+  min-height: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-intro {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--app-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.auth-intro h1 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.auth-intro > p:last-child {
+  margin: 12px 0 0;
+  color: var(--app-text-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.auth-card {
+  margin: 0;
+  border-radius: 16px;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-card);
+}
+
+ion-card-content {
+  padding: 24px 20px;
+}
+
+.field-item {
+  --background: transparent;
+  --border-color: var(--app-border);
+  --color: var(--app-text);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-top: 12px;
+}
+
+ion-label {
+  margin-bottom: 8px;
+  color: var(--app-text);
+  font-weight: 600;
+}
+
+ion-input {
+  --background: var(--app-input-background);
+  --border-color: var(--app-input-border);
+  --border-style: solid;
+  --border-width: 1px;
+  --color: var(--app-text);
+  --placeholder-color: var(--app-text-muted);
+  --highlight-color-focused: var(--app-secondary);
+  --border-radius: 20px;
+  --padding-start: 12px;
+  border: 1px solid var(--app-input-border);
+  border-radius: 20px;
+  min-height: 48px;
+}
+
+ion-text small {
+  display: block;
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+.terms-item {
+  --background: transparent;
+  --color: var(--app-text);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-top: 18px;
+}
+
+.terms-item ion-label {
+  margin: 0 0 0 10px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.form-message p {
+  margin: 18px 0 0;
+  font-size: 13px;
+}
+
+.submit-button {
+  margin-top: 24px;
+  --border-radius: var(--app-button-radius);
+  --background: var(--app-secondary);
+  --color: #111828;
+  font-weight: 700;
+}
+
+.switch-auth {
+  margin: 24px 0 0;
+  color: var(--app-text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.switch-auth a {
+  color: var(--app-secondary);
+  font-weight: 700;
+  text-decoration: none;
+}

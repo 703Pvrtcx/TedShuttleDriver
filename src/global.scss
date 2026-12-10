@@ -1,0 +1,89 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+ion-button {
+	--border-radius: var(--app-button-radius);
+}
+
+.list-empty-state {
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	padding: 56px 24px;
+	color: var(--app-text-muted, #6b7280);
+	text-align: center;
+}
+
+.list-empty-state ion-icon {
+	width: 48px;
+	height: 48px;
+	color: var(--ion-color-primary);
+}
+
+.list-empty-state h2,
+.list-empty-state p {
+	margin: 0;
+}
+
+.list-empty-state h2 {
+	color: var(--app-text, #1f2937);
+	font-size: 18px;
+}
+
+ion-toast.toast-soft-success::part(container) {
+	background: #dcfce7;
+	color: #166534;
+	border: 1px solid var(--ion-color-success);
+}
+
+ion-toast.toast-soft-danger::part(container) {
+	background: #fee2e2;
+	color: #991b1b;
+	border: 1px solid var(--ion-color-danger);
+}
+
+ion-toast.toast-soft-light::part(container) {
+	background: #f3f4f6;
+	color: #1f2937;
+	border: 1px solid var(--ion-color-light);
+}
+
+ion-toast.toast-soft-dark::part(container) {
+	background: #e5e7eb;
+	color: #111827;
+	border: 1px solid var(--ion-color-dark, #374151);
+}
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */

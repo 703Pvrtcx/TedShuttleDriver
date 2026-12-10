@@ -1,0 +1,83 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/accounts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Vehicles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-shell">
+  <div class="content-card">
+    <div class="list-heading">
+      <div>
+        <p class="eyebrow">Assigned transport</p>
+        <h2>Your vehicles</h2>
+      </div>
+      <ion-button size="small" class="add-button" (click)="openAddModal()" [disabled]="isSubmitting || deletingId !== null">+ Add</ion-button>
+    </div>
+
+    @if (isLoading) {
+      <div class="ion-padding ion-text-center" role="status" aria-label="Loading vehicles">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    } @else if (errorMessage) {
+      <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+    } @else if (vehicles.length === 0) {
+      <div class="list-empty-state">
+        <ion-icon name="car-outline" aria-hidden="true"></ion-icon>
+        <h2>No vehicles yet</h2>
+        <p>Vehicles assigned to your account will appear here.</p>
+      </div>
+    }
+    <ion-list class="vehicle-list">
+    @if (!isLoading) {
+    @for (vehicle of vehicles; track vehicle.id) {
+      <ion-card class="mini-card">
+        <ion-card-content>
+          <div class="item-row">
+            <div>
+              <div class="card-title">{{ vehicle.make }} {{ vehicle.model }}</div>
+              <div class="card-meta">{{ vehicle.plate }} · {{ vehicle.year }}</div>
+            </div>
+            @if (vehicle.isDefault) {
+              <span class="default-tag">Default</span>
+            }
+          </div>
+
+          <div class="card-actions">
+            <ion-button fill="clear" size="small" (click)="setDefaultVehicle(vehicle.id)" [disabled]="vehicle.isDefault || isSubmitting || deletingId !== null">
+              {{ isSubmitting && !vehicle.isDefault ? 'Updating...' : 'Mark default' }}
+            </ion-button>
+              <ion-button fill="clear" size="small" (click)="openEditModal(vehicle)" [disabled]="isSubmitting || deletingId !== null">Edit</ion-button>
+              <ion-button fill="clear" color="danger" size="small" (click)="confirmDelete(vehicle)" [disabled]="isSubmitting || deletingId !== null">
+              {{ deletingId === vehicle.id ? 'Deleting...' : 'Delete' }}
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    }
+    }
+    </ion-list>
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="isModalOpen" (didDismiss)="onModalDidDismiss()">
+  <ng-template>
+    <ion-header><ion-toolbar><ion-title>{{ editingId === null ? 'Add vehicle' : 'Edit vehicle' }}</ion-title><ion-buttons slot="end"><ion-button (click)="closeModal()" [disabled]="isSubmitting">Cancel</ion-button></ion-buttons></ion-toolbar></ion-header>
+    <ion-content class="page-shell modal-content">
+      <div class="content-card form-block">
+        @if (errorMessage) {
+          <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+        }
+        <ion-item><ion-label position="stacked">Make</ion-label><ion-input [(ngModel)]="vehicleDraft.make" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Model</ion-label><ion-input [(ngModel)]="vehicleDraft.model" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Number plate</ion-label><ion-input [(ngModel)]="vehicleDraft.plate" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Year</ion-label><ion-input [(ngModel)]="vehicleDraft.year" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-button expand="block" class="save-button" (click)="saveVehicle()" [disabled]="isSubmitting || deletingId !== null">
+          {{ isSubmitting ? (editingId === null ? 'Submitting...' : 'Updating...') : (editingId === null ? 'Add vehicle' : 'Update vehicle') }}
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>

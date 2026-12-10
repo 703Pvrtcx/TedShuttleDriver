@@ -1,0 +1,64 @@
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20%;
+  border: 1px solid var(--app-secondary);
+  color: var(--app-secondary);
+  font-size: 16px;
+  font-weight: bold;
+}
+.driver-info-header{
+  height: 60px;
+  padding: 10px;
+  .date-driver-name{
+    padding-left: 5px;
+   .date{
+      font-size: 14px;
+      font-weight:300;
+      color: var(--app-text-light);
+    }
+    .driver-name{
+      padding-top: 15px;
+      font-size: 16px;
+      font-weight:bolder;
+      color: var(--app-text);
+    }
+  }
+
+  .assigned{
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight:lighter;
+    color: var(--app-text-light);
+  }
+  .car-name{
+    font-size: 14px;
+    font-weight:lighter;
+    margin-top: 5px;
+    color: var(--app-text-dark);
+  }
+}
+.cards{
+  padding:5px 10px;
+  border-bottom: 1px solid var(--app-border);
+  .card{
+    // background-color: rgba(248, 194, 194, 0.349);
+    border: 1px solid var(--app-border);
+    margin: 2.5px;
+    border-radius: 10px;
+    padding: 8px;
+    .title{
+      font-size: 14px;
+      font-weight:600;
+      color: var(--app-text);
+    }
+    .count{
+      font-size: 20px;
+      font-weight:800;
+      color: var(--app-text);
+    }
+  }
+}

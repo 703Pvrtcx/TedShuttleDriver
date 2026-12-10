@@ -1,0 +1,23 @@
+<ion-content [fullscreen]="true" class="welcome-content">
+  <main class="welcome-container">
+    <!-- <img class="welcome-logo" *ngIf="!darkMode" src="assets/splash.png" alt="Harmony Shuttles" width="100"/>
+    <img class="welcome-logo" *ngIf="darkMode" src="assets/logo-dark.png" alt="Harmony Shuttles" width="100"/> -->
+
+    <h1>{{ appName }}</h1>
+    <p class="welcome-description">
+      Streamline your shuttle operations with our comprehensive booking and management platform.
+    </p>
+
+    <ul class="welcome-features" aria-label="App features">
+      <li><span></span>Real-time booking management</li>
+      <li><span></span>Fleet tracking and optimization</li>
+      <li><span></span>Driver and staff management</li>
+    </ul>
+
+    <ion-button expand="block" class="get-started-button" (click)="getStarted()">
+      Get Started
+    </ion-button>
+
+    <p class="copyright">© 2026 {{ appName }}. All rights reserved.</p>
+  </main>
+</ion-content>

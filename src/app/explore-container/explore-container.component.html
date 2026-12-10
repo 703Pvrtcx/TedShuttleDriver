@@ -1,0 +1,34 @@
+<!-- <div id="container">
+  <strong>{{ name() }}</strong>
+  <p>
+    Explore
+    <a
+      target="_blank"
+      rel="noopener noreferrer"
+      href="https://ionicframework.com/docs/components"
+      >UI Components</a
+    >
+  </p>
+</div> -->
+
+<ion-header *ngIf="header.active" class="ion-no-border">
+  <ion-toolbar>
+    <!-- Optional Back Button -->
+    <ion-buttons slot="start" *ngIf="header.showBackButton">
+      <ion-back-button [defaultHref]="header.defaultHref"></ion-back-button>
+    </ion-buttons>
+    <!-- Page Title -->
+    <ion-title>
+      {{ header.title }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Scrollable Content -->
+<ion-content [fullscreen]="true">
+  <div class="page-container">
+    <!-- Dynamic page content -->
+    <ng-content></ng-content>
+  </div>
+</ion-content>
+

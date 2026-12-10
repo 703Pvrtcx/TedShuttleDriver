@@ -1,0 +1,18 @@
+    <div class="status-card" [class.offline]="!isAvailable">
+
+      <div class="status-icon">
+        <ion-icon name="car-outline"></ion-icon>
+      </div>
+
+      <div class="status-text">
+        <span>Driver Status</span>
+        <strong>{{ isAvailable ? 'Available' : 'Offline' }}</strong>
+      </div>
+
+      <ion-toggle
+        [checked]="isAvailable"
+        [color]="isAvailable ? 'success' : 'medium'"
+        (ionChange)="onStatusChange($event)">
+      </ion-toggle>
+
+    </div>

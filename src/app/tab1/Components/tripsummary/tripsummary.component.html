@@ -1,0 +1,66 @@
+ <section>
+
+      <div class="section-header">
+        <h3>Today's Summary</h3>
+        <span>
+          {{ currentDate | date: 'dd MMMM yyyy' }} |
+          {{ currentDate | date: 'HH:mm:ss' }}
+        </span>
+      </div>
+
+      <div *ngIf="isLoading" class="ion-padding ion-text-center" role="status" aria-label="Loading today's trip summary">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+
+      <div *ngIf="!isLoading" class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon trips">
+            <ion-icon name="car-outline"></ion-icon>
+          </div>
+
+          <div>
+            <strong>{{ totalTrips }}</strong>
+            <span>Trips</span>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon pending">
+            <ion-icon name="time-outline"></ion-icon>
+          </div>
+
+          <div>
+            <strong>{{ pendingTrips }}</strong>
+            <span>Pending</span>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon active">
+            <ion-icon name="navigate-outline"></ion-icon>
+          </div>
+
+          <div>
+            <strong>{{ activeTrips }}</strong>
+            <span>Active</span>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <div class="stat-icon completed">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+          </div>
+
+          <div>
+            <strong>{{ completedTrips }}</strong>
+            <span>Completed</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>

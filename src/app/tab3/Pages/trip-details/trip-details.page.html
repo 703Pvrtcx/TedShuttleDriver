@@ -1,0 +1,211 @@
+@if (trip$ | async; as trip) {
+  <ion-content [fullscreen]="true" class="trip-detail-page">
+    <div class="map-shell">
+      <div class="map-header">
+        <div class="topbar">
+          <ion-button fill="clear" routerLink="/tabs/trips" class="icon-button" aria-label="Back to trips">
+            <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+          </ion-button>
+
+          <div class="brand-block">
+            <span class="brand-badge">Ted</span>
+            <span class="brand-sub">Drive</span>
+          </div>
+
+          <ion-button fill="clear" aria-label="Notifications">
+            <ion-icon name="time" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
+
+        <div class="map-surface">
+          <div class="route-line route-line-top"></div>
+          <div class="route-line route-line-mid"></div>
+          <div class="route-line route-line-bottom"></div>
+
+          <div class="map-pin pickup-pin">A</div>
+          <div class="map-pin dropoff-pin">B</div>
+
+          <div class="trip-summary-card">
+            <ion-grid class="ion-no-padding">
+              <ion-row>
+                <ion-col size="8">
+                  <div class="summary-left">
+                    <div class="summary-label">{{ trip.departureTime || 'Pickup time pending' }}</div>
+                    <strong>{{ trip.fullName || 'Customer' }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="4">
+                  <div class="summary-meta">
+                    <ion-badge [ngClass]="getStatusClass(trip.status)">{{ trip.status || 'Pending' }}</ion-badge>
+                  </div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </div>
+      </div>
+
+      <div class="trip-amount-row">
+        <div class="amount-block">
+          <span class="amount-label">{{ trip.fullName || 'Passenger' }}</span>
+          <strong>{{ trip.driverValue ?? 0 | currency:'R':'symbol' }}</strong>
+        </div>
+        <div class="amount-date">{{ getTripDate(trip) }}</div>
+        <a [href]="getGoogleMapsUrl(trip)" target="_blank" rel="noopener noreferrer" class="map-link">
+          <ion-icon name="navigate" aria-hidden="true"></ion-icon>
+        </a>
+      </div>
+
+      <ion-accordion-group [multiple]="true" class="trip-accordion-group">
+        <ion-accordion value="actions" class="trip-accordion">
+          <ion-item slot="header" lines="full" class="accordion-header-item">
+            <ion-icon slot="start" name="warning" aria-hidden="true"></ion-icon>
+            <ion-label>Trip Action 
+   </ion-label>
+          </ion-item>
+
+
+          <div slot="content" class="accordion-content">
+            <div class="workflow-actions">
+              @if (canAccept(trip)) {
+                <ion-button fill="solid" class="workflow-button accept" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'confirmed')">
+                  Accept
+                </ion-button>
+              }
+              @if (canStartPickup(trip)) {
+                <ion-button fill="solid" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'enroute-to-pickup')">
+                  To pickup
+                </ion-button>
+              }
+              @if (canStartDestination(trip)) {
+                <ion-button fill="solid" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'in-progress')">
+                  To destination
+                </ion-button>
+              }
+              @if (canMarkNoShow(trip)) {
+                <ion-button fill="outline" color="danger" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'no-show', 'This will end the trip as a no-show.')">
+                  No show
+                </ion-button>
+              }
+              @if (canComplete(trip)) {
+                <ion-button fill="solid" class="workflow-button complete" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'completed')">
+                  Completed
+                </ion-button>
+              }
+              @if (canDecline(trip)) {
+                <ion-button fill="outline" color="danger" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'declined', 'This will decline the trip assignment.')">
+                  Decline
+                </ion-button>
+              }
+            </div>
+
+            @if (statusError) {
+              <ion-text color="danger" class="status-error">{{ statusError }}</ion-text>
+            }
+
+            <div class="action-row">
+              <ion-button fill="solid" color="success" class="action-button success" [href]="getPhoneHref(trip.phone)">
+                <ion-icon slot="start" name="call"></ion-icon>
+                Call
+              </ion-button>
+
+              <ion-button fill="solid" color="success" class="action-button success" [href]="getWhatsAppHref(trip.phone)">
+                <ion-icon slot="start" name="logo-whatsapp"></ion-icon>
+                WhatsApp
+              </ion-button>
+
+              <ion-button fill="solid" class="action-button neutral" [href]="getGoogleMapsUrl(trip)" target="_blank" rel="noopener noreferrer">
+                <ion-icon slot="start" name="navigate"></ion-icon>
+                Navigate
+              </ion-button>
+            </div>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="route" class="trip-accordion">
+          <ion-item slot="header" lines="full" class="accordion-header-item">
+            <ion-icon slot="start" name="person" aria-hidden="true"></ion-icon>
+            <ion-label>Passenger &amp; Route</ion-label>
+          </ion-item>
+
+          <div slot="content" class="accordion-content">
+            <div class="route-lines">
+              
+              <div class="route-item">
+                <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+                <span>{{ trip.pickupLocation || 'Pickup location unavailable' }}</span>
+              </div>
+              <div class="route-item last-item">
+                <ion-icon name="flag" aria-hidden="true"></ion-icon>
+                <span>{{ trip.dropoffLocation || 'Dropoff location unavailable' }}</span>
+              </div>
+            </div>
+          </div>
+        </ion-accordion>
+
+        <ion-accordion value="details" class="trip-accordion">
+          <ion-item slot="header" lines="full" class="accordion-header-item">
+            <ion-icon slot="start" name="car" aria-hidden="true"></ion-icon>
+            <ion-label>Trip Details</ion-label>
+          </ion-item>
+
+          <div slot="content" class="accordion-content">
+            <ion-grid class="ion-no-padding details-grid">
+              <ion-row>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Passengers</span>
+                    <strong>{{ trip.passengers || 1 }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Flight</span>
+                    <strong>{{ trip.flightNumber || 'No flight' }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Pick-up</span>
+                    <strong>{{ trip.departureTime || 'Pending' }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Date</span>
+                    <strong>{{ getTripDate(trip) }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Contact</span>
+                    <strong>{{ trip.phone || 'No phone' }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="6">
+                  <div class="detail-item">
+                    <span class="label">Status</span>
+                    <strong>{{ trip.status || 'Pending' }}</strong>
+                  </div>
+                </ion-col>
+                <ion-col size="12">
+                  <div class="detail-item">
+                    <span class="label">Special Notes</span>
+                    <span class="special-label">{{ trip.specialRequests || 'No special requests' }}</span>
+                  </div>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </div>
+        </ion-accordion>
+      </ion-accordion-group>
+    </div>
+  </ion-content>
+} @else {
+  <ion-content class="trip-detail-page empty-state-page">
+    <div class="notifications-state">
+      <ion-icon name="car" aria-hidden="true"></ion-icon>
+      <p>Loading trip details...</p>
+    </div>
+  </ion-content>
+}

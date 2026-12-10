@@ -1,0 +1,418 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userExists() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserRole() {
+      return userExists() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserRole() == 'admin';
+    }
+
+    function isDispatchCoordinator() {
+      return isAuthenticated() && getUserRole() == 'dispatch_coordinator';
+    }
+
+    function isFinanceAdmin() {
+      return isAuthenticated() && getUserRole() == 'finance_admin';
+    }
+
+    function isBookingAgent() {
+      return isAuthenticated() && getUserRole() == 'booking_agent';
+    }
+
+    function isDriver() {
+      return isAuthenticated() && getUserRole() == 'driver';
+    }
+
+    function isHr() {
+      return isAuthenticated() && getUserRole() == 'hr';
+    }
+
+    function isOwnDocument(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      // Anyone can read their own profile
+      allow read: if isAuthenticated() && isOwnDocument(userId);
+
+      // Admin can read all users
+      allow read: if isAdmin();
+
+      // HR can read all users
+      allow read: if isHr();
+
+      // Admin can create and update all users
+      allow create, update: if isAdmin();
+
+      // HR can create and update non-admin users
+      allow create, update: if isHr()
+        && request.resource.data.role != 'admin';
+
+      // Admin can delete users, but NOT other admin users (protection)
+      allow delete: if isAdmin() && resource.data.role != 'admin';
+
+      // HR can delete non-admin users
+      allow delete: if isHr() && resource.data.role != 'admin';
+
+      // Dispatch Coordinator can read all users
+      allow read: if isDispatchCoordinator();
+
+      // Booking Agent can read all users (including drivers)
+      allow read: if isBookingAgent();
+
+      // Drivers can read all users with role='driver' (needed for booking context)
+      allow read: if isDriver();
+
+      // New users can create their own document (first-time registration)
+      allow create: if isAuthenticated() && isOwnDocument(userId);
+
+      // Public driver registration (from external form) - creates anonymous user
+      allow create: if request.resource.data.role == 'anonymous'
+        && request.resource.data.status == 'available';
+
+      // Users can update their own profile (except role, unless transitioning from anonymous to driver)
+      allow update: if isAuthenticated() && isOwnDocument(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role']);
+
+      // Allow anonymous users to update their role to driver (profile completion)
+      allow update: if isAuthenticated() && isOwnDocument(userId)
+        && resource.data.role == 'anonymous'
+        && request.resource.data.role == 'driver'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'name', 'email', 'phone', 'updatedAt', 'lastLoginAt']);
+
+      // Vehicles subcollection (for drivers/subcontractors)
+      match /vehicles/{vehicleId} {
+        // Admin can read/write all vehicles
+        allow read, write: if isAdmin();
+        // Dispatch Coordinator can read/write all vehicles
+        allow read, write: if isDispatchCoordinator();
+        // Booking Agent can read all vehicles
+        allow read: if isBookingAgent();
+        // Drivers can read all vehicles (for booking context)
+        allow read: if isDriver();
+        // Users can read/write their own vehicles
+        allow read, write: if isAuthenticated() && isOwnDocument(userId);
+      }
+
+      // Bank details are private to the signed-in account owner.
+      match /bankAccounts/{bankAccountId} {
+        allow read, write: if isAuthenticated() && isOwnDocument(userId);
+      }
+    }
+
+    // Permissions collection (admin only)
+    match /permissions/{roleId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Reservations collection
+    match /reservations/{reservationId} {
+      // Helper: is the signed-in user the driver assigned to this trip?
+      function isTripDriver() {
+        return isDriver() && resource.data.driverId == request.auth.uid;
+      }
+
+      // Admin / back-office read all
+      allow read: if isAdmin() || isDispatchCoordinator() || isFinanceAdmin() || isBookingAgent();
+      // Driver reads only their own trips
+      allow read: if isTripDriver();
+
+      // Admin / back-office manage bookings
+      allow create: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      allow update: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+
+      // Drivers can change status (any allowed status) on their assigned trips
+      // and optionally update startingLocation in the same write.
+      allow update: if isTripDriver()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+          ['status', 'updatedAt', 'updatedBy', 'startingLocation']
+        )
+        && (
+          request.resource.data.status == 'pending' ||
+          request.resource.data.status == 'confirmed' ||
+          request.resource.data.status == 'enroute-to-pickup' ||
+          request.resource.data.status == 'arrived-at-pickup' ||
+          request.resource.data.status == 'in-progress' ||
+          request.resource.data.status == 'completed' ||
+          request.resource.data.status == 'cancelled' ||
+          request.resource.data.status == 'no-show'
+        );
+
+      // Drivers can unassign themselves from trips (reject)
+      allow update: if isTripDriver()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'driverId',
+          'driverName',
+          'vehicleId',
+          'vehicleName',
+          'rejectedAt',
+          'rejectedBy',
+          'updatedAt',
+          'updatedBy',
+        ])
+        && (
+          resource.data.status == 'pending' ||
+          resource.data.status == 'confirmed' ||
+          resource.data.status == 'enroute-to-pickup' ||
+          resource.data.status == 'arrived-at-pickup'
+        )
+        && request.resource.data.status == 'pending'
+        && request.resource.data.driverId == null
+        && request.resource.data.driverName == null
+        && request.resource.data.vehicleId == null
+        && request.resource.data.vehicleName == null;
+
+      // Allow updating chat-related fields for messaging (back-office)
+      allow update: if (isAdmin() || isDispatchCoordinator() || isBookingAgent())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'lastChatMessage',
+          'lastChatMessageAt',
+          'chatUnreadByDispatch',
+          'chatUnreadByDriver',
+        ]);
+
+      // Drivers can update chat fields for their assigned trips
+      allow update: if isTripDriver()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'lastChatMessage',
+          'lastChatMessageAt',
+          'chatUnreadByDispatch',
+          'chatUnreadByDriver',
+        ]);
+
+      // Drivers can confirm receipt of a reminder for their assigned trip.
+      allow update: if isTripDriver()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'reminderAcknowledgedAt',
+          'updatedAt',
+        ])
+        && request.resource.data.reminderAcknowledgedAt is timestamp;
+
+      // Only admin can delete reservations
+      allow delete: if isAdmin();
+
+      // Messages subcollection for trip-based chat
+      match /messages/{messageId} {
+        // Admin, Dispatch Coordinator, and Booking Agent can read all messages
+        allow read: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+
+        // Drivers can read messages for their assigned trips
+        allow read: if isDriver()
+          && get(/databases/$(database)/documents/reservations/$(reservationId))
+               .data.driverId == request.auth.uid;
+
+        // Admin, Dispatch Coordinator, and Booking Agent can create messages
+        allow create: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+
+        // Drivers can create messages for their assigned trips
+        allow create: if isDriver()
+          && get(/databases/$(database)/documents/reservations/$(reservationId))
+               .data.driverId == request.auth.uid;
+      }
+    }
+
+    // Customers collection
+    match /customers/{customerId} {
+      // Admin, Finance Admin, Booking Agent, Dispatch Coordinator can read all
+      allow read: if isAdmin() || isFinanceAdmin() || isBookingAgent() || isDispatchCoordinator();
+      // Drivers can read customers (needed for booking context)
+      allow read: if isDriver();
+      // Admin, Finance Admin, Booking Agent can create/update
+      allow create, update: if isAdmin() || isFinanceAdmin() || isBookingAgent();
+      // Only admin can delete
+      allow delete: if isAdmin();
+    }
+
+    // Passengers collection - accessible by all user roles
+    match /passengers/{passengerId} {
+      // All authenticated users can read passengers
+      allow read: if isAuthenticated();
+      // Admin, Booking Agent, Dispatch Coordinator can create/update
+      allow create, update: if isAdmin() || isBookingAgent() || isDispatchCoordinator();
+      // Only admin can delete
+      allow delete: if isAdmin();
+    }
+
+    // Complaints collection
+    match /complaints/{complaintId} {
+      allow read: if isAdmin() || isDispatchCoordinator() || isFinanceAdmin() || isBookingAgent();
+      allow create, update: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      allow delete: if isAdmin();
+    }
+
+    // Drivers collection (DEPRECATED - drivers are now stored in users collection with role='driver')
+    // Keeping these rules for backward compatibility during migration
+    match /drivers/{driverId} {
+      // Admin, Dispatch Coordinator, Booking Agent can read all
+      allow read: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      // Drivers can read all driver profiles (needed for booking context)
+      allow read: if isDriver();
+      // Drivers can update their own profile
+      allow update: if isDriver() && resource.data.get('userId', '') == request.auth.uid;
+      // Admin can do everything
+      allow create, update, delete: if isAdmin();
+      // Dispatch Coordinator can create/update (with approval flag)
+      allow create, update: if isDispatchCoordinator();
+    }
+
+    // Vehicles/Fleet collection
+    match /vehicles/{vehicleId} {
+      // Admin, Dispatch Coordinator, Booking Agent can read all
+      allow read: if isAdmin() || isDispatchCoordinator() || isBookingAgent() || isDriver();
+      // Admin can do everything
+      allow create, update, delete: if isAdmin();
+      // Dispatch Coordinator can create/update (with approval flag)
+      allow create, update: if isDispatchCoordinator();
+    }
+
+    // Reports collection (if you store report data)
+    match /reports/{reportId} {
+      allow read: if isAdmin() || isFinanceAdmin() || isDispatchCoordinator() || isBookingAgent();
+      allow create, update: if isAdmin() || isFinanceAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Invoices collection
+    match /invoices/{invoiceId} {
+      allow read: if isAdmin() || isFinanceAdmin();
+      allow create, update, delete: if isAdmin() || isFinanceAdmin();
+    }
+
+    // Leave requests collection
+    match /leaveRequests/{requestId} {
+      // Admin can read/write all
+      allow read, write: if isAdmin();
+      // Dispatch Coordinator can read/write all
+      allow read, write: if isDispatchCoordinator();
+      // HR can read and update all leave requests
+      allow read: if isHr();
+      allow update: if isHr();
+      // Drivers can read/create their own requests
+      allow read: if isDriver() && resource.data.userId == request.auth.uid;
+      allow create: if isDriver() && request.resource.data.userId == request.auth.uid;
+      // Drivers can update their own requests only if pending or rejected
+      allow update: if isDriver()
+        && resource.data.userId == request.auth.uid
+        && (resource.data.status == 'pending' || resource.data.status == 'rejected')
+        && request.resource.data.status in ['pending', 'rejected'];
+    }
+
+    // Leave types collection
+    match /leaveTypes/{leaveTypeId} {
+      // Any authenticated user can read leave types (for applying for leave)
+      allow read: if isAuthenticated();
+
+      // Admin and HR can manage leave types
+      allow create, update, delete: if isAdmin() || isHr();
+    }
+
+    // User leave balances collection (per user, per type, per year)
+    match /userLeaveBalances/{balanceId} {
+      // Users can read their own balances; admin and HR can read all
+      allow read: if isAdmin() || isHr()
+        || (isAuthenticated() && resource.data.userId == request.auth.uid);
+
+      // Admin and HR can create/update/delete balances
+      allow create, update, delete: if isAdmin() || isHr();
+    }
+
+    // Time entries collection (clock-in / out)
+    match /timeEntries/{entryId} {
+      // Users can create their own time entries
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid;
+
+      // Users can update their own time entries (clock out)
+      allow update: if isAuthenticated()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['clockOutAt', 'updatedAt']);
+
+      // Users, admin, and HR can read as appropriate
+      allow read: if isAdmin() || isHr()
+        || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+
+    // Audit logs collection (read-only except admin)
+    match /auditLogs/{logId} {
+      allow read: if isAdmin() || isFinanceAdmin();
+      allow create: if isAuthenticated(); // System can create logs
+      allow update, delete: if false; // Audit logs are immutable
+    }
+
+    // Settings collection
+    match /settings/{settingId} {
+      // Public read access for driver registration form to fetch provinces/cities
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Access requests collection
+    match /accessRequests/{requestId} {
+      // Admin can read/write all
+      allow read, write: if isAdmin();
+      // Any authenticated user can create their own access request
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      // Public driver registration can create access requests
+      allow create: if request.resource.data.requestType == 'driver_registration'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.requestedRole == 'driver'
+        && request.resource.data.currentRole == 'anonymous';
+      // Users can read their own access requests
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // API Keys collection (admin only)
+    match /apiKeys/{keyId} {
+      // Only admins can read/write API keys
+      allow read, write: if isAdmin();
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      // Admin, Dispatch Coordinator, Booking Agent can read all notifications
+      allow read: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      // Users can read notifications targeted to "all" or specifically to them
+      allow read: if isAuthenticated()
+        && (resource.data.userId == 'all' || resource.data.userId == request.auth.uid);
+      // System can create notifications (backend/cloud functions)
+      allow create: if isAuthenticated();
+      // Users can update their own notifications (mark as read)
+      allow update: if isAuthenticated()
+        && (resource.data.userId == 'all' || resource.data.userId == request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      // Only admin can delete notifications
+      allow delete: if isAdmin();
+    }
+
+    // SMS logs collection - written only by Cloud Functions (Admin SDK bypasses these rules).
+    // Direct client reads are allowed for back-office roles; writes are blocked to preserve log integrity.
+    match /smsLogs/{logId} {
+      allow read: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      allow write: if false;
+    }
+
+    // Default deny for any other collections
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

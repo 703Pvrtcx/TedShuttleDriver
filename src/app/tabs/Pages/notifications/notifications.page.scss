@@ -1,0 +1,161 @@
+.notifications-content {
+  --background: var(--app-surface, #f8f9fa);
+}
+
+.notifications-shell {
+  width: min(100% - 24px, 680px);
+  margin: 0 auto;
+  padding: 24px 0 32px;
+}
+
+.notifications-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--ion-color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--app-text, #1f2937);
+  font-size: 26px;
+}
+
+.notifications-heading ion-button {
+  flex-shrink: 0;
+  font-size: 12px;
+  --color: var(--ion-color-primary);
+}
+
+.notification-accordion-group {
+  display: block;
+  width: min(100%, 680px);
+  margin: 0 auto;
+}
+
+.notification-accordion {
+  display: block;
+  margin-bottom: 12px;
+  border: 1px solid var(--app-border, #e5e7eb);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--app-card, #ffffff);
+  box-shadow: var(--app-shadow-card);
+}
+
+.section-header-item {
+  --min-height: 54px;
+  --background: var(--app-card-hover);
+  --background-activated: var(--app-card-hover);
+  --background-focused: var(--app-card-hover);
+  --background-hover: var(--app-card-hover);
+  --border-color: transparent;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+.section-header-item ion-label {
+  color: var(--app-text, #1f2937);
+  font-weight: 700;
+}
+
+.section-content {
+  padding: 8px 0 0;
+}
+
+.notification-list {
+  padding: 0;
+  background: transparent;
+}
+
+.notification-card {
+  margin: 0 0 10px;
+  border: 1px solid var(--app-border, #e5e7eb);
+  border-radius: 8px;
+  background: var(--app-card, #ffffff);
+  box-shadow: none;
+}
+
+.notification-card.unread {
+  border-left: 4px solid var(--ion-color-primary);
+}
+
+.notification-card ion-card-content {
+  padding: 8px 12px;
+}
+
+.notification-card ion-item {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.notification-card ion-icon {
+  width: 22px;
+  height: 22px;
+  margin-right: 12px;
+  color: var(--ion-color-primary);
+}
+
+.notification-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notification-title-row h2 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--app-text, #1f2937);
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-card p {
+  margin: 5px 0;
+  color: var(--app-text-muted, #6b7280);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.notification-card small {
+  color: var(--app-text-muted, #6b7280);
+  font-size: 13px;
+}
+
+.notifications-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 100px 24px;
+  color: var(--app-text-muted, #6b7280);
+  text-align: center;
+}
+
+.notifications-state ion-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--ion-color-primary);
+}
+
+.notifications-state h2,
+.notifications-state p {
+  margin: 0;
+}
+
+.error-state ion-icon {
+  color: var(--ion-color-danger);
+}

@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" routerLink="/tabs/tab3" aria-label="Back to home">
+        <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Notifications</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="notifications-content">
+  @if (viewModel$ | async; as state) {
+    @if (state.status === 'loading') {
+      <div class="notifications-state" role="status" aria-label="Loading notifications">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    } @else if (state.status === 'error') {
+      <div class="notifications-state error-state">
+        <ion-icon name="alert-circle" aria-hidden="true"></ion-icon>
+        <p>Unable to load notifications.</p>
+        <small>{{ state.error }}</small>
+      </div>
+    } @else if (state.notifications.length === 0) {
+      <div class="notifications-state">
+        <ion-icon name="checkmark-done-outline" aria-hidden="true"></ion-icon>
+        <h2>You're all caught up</h2>
+        <p>New trip updates will appear here.</p>
+      </div>
+    } @else {
+      <main class="notifications-shell">
+        <div class="notifications-heading">
+          <div>
+            <p class="eyebrow">Updates</p>
+            <h1>Your notifications</h1>
+          </div>
+          <ion-button fill="clear" (click)="markAllAsRead(state.notifications)">
+            Mark all read
+          </ion-button>
+        </div>
+
+        <ion-accordion-group [multiple]="true" class="notification-accordion-group">
+          @for (section of getNotificationSections(state.notifications); track section.key) {
+            <ion-accordion [value]="section.key" [toggleIconSlot]="'end'" class="notification-accordion">
+              <ion-item slot="header" lines="full" class="section-header-item">
+                <ion-label>{{ section.label }}</ion-label>
+                <ion-badge slot="end" color="secondary">{{ section.items.length }}</ion-badge>
+              </ion-item>
+
+              <div slot="content" class="section-content">
+                <ion-list class="notification-list">
+                  @for (notification of section.items; track trackNotification($index, notification)) {
+                    <ion-card class="notification-card" [class.unread]="!notificationsService.isRead(notification)" (click)="openNotification(notification)">
+                      <ion-card-content>
+                        <ion-item lines="none">
+                          <ion-icon slot="start" [name]="getIcon(notification)" aria-hidden="true"></ion-icon>
+                          <ion-label>
+                            <div class="notification-title-row">
+                              <h2>{{ notification.title || 'Trip update' }}</h2>
+                              @if (!notificationsService.isRead(notification)) {
+                                <ion-badge color="secondary">New</ion-badge>
+                              }
+                            </div>
+                            <p>{{ notificationsService.getMessage(notification) }}</p>
+                            <small>{{ notificationsService.getNotificationDate(notification) }}</small>
+                          </ion-label>
+                        </ion-item>
+                      </ion-card-content>
+                    </ion-card>
+                  }
+                </ion-list>
+              </div>
+            </ion-accordion>
+          }
+        </ion-accordion-group>
+      </main>
+    }
+  }
+</ion-content>

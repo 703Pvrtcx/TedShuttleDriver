@@ -1,0 +1,19 @@
+<ion-item class="custom-input ion-no-margin ion-no-padding">
+  <ion-input
+    [type]="type"
+    [placeholder]="placeholder"
+    [value]="value"
+    (ionInput)="handleInput($event)"
+    [clearInput]="clearInput"
+    [readonly]="readonly"
+  >
+  </ion-input>
+  <ion-icon
+    *ngIf="icon"
+    [color]="color"
+    slot="end"
+    [name]="icon"
+    class="input-icon"
+    (click)="onIconClick($event)"
+  ></ion-icon>
+</ion-item>

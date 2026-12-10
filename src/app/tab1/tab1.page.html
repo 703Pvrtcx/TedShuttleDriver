@@ -1,0 +1,89 @@
+<app-explore-container
+  [header]="header">
+  <div id="container">
+    <!-- <strong>{{header.title}}</strong> -->
+
+   <div class="driver-header">
+      <ion-grid class="ion-no-padding">
+        <ion-row class="ion-no-padding ion-no-margin">
+          <ion-col size="8" class="driver-info-header">
+              <ion-grid fixed>
+                <ion-row>
+                  <ion-col size="3" >
+                    <div class="initials">
+                      PM
+                    </div>
+                  </ion-col>
+                  <ion-col size="9" class="date-driver-name"> 
+                    <div class="date">{{today |  date: 'EEEE, dd MMM yyyy'  }}</div>
+                     <ion-text class="driver-name" color="dark">
+                      Papino Molefe
+                    </ion-text>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+          </ion-col>
+          <ion-col size="4" class="driver-info-header">
+            <div class="assigned">ASSIGNED VEHICLE</div>
+            <div class="car-name">Toyota Camry</div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+  </div>
+  <div class="cards">
+    <ion-grid class="ion-no-padding ion-no-margin">
+      <ion-row class="ion-no-padding ">
+        <ion-col size="3" *ngFor="let card of cards">
+          <div class="card" [style.background-color]="card.color">
+            <div class="title" [style.color]="card.txtColor">{{ card.name }}</div>
+            <div class="count" [style.color]="card.txtColor">{{ card.count }}</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+
+
+
+  <div class="trips-listing">
+  <ion-list>
+
+  <ion-item *ngFor="let trip of MOCK_TRIPS">
+
+    <ion-label>
+
+      <h2>{{ trip.pickup }} → {{ trip.dropoff }}</h2>
+
+      <p>
+        {{ trip.time }} ·
+        {{ trip.passengers || 1 }} passengers
+      </p>
+
+      <p>
+        {{ trip.passenger }}
+      </p>
+
+    </ion-label>
+
+    <ion-badge
+      [color]="
+        trip.status === 'completed'
+          ? 'success'
+          : trip.status === 'pending'
+          ? 'warning'
+          : trip.status === 'cancelled'
+          ? 'danger'
+          : 'primary'
+      "
+    >
+      {{ trip.status }}
+    </ion-badge>
+
+  </ion-item>
+
+</ion-list>
+    </div>
+
+  </div>
+</app-explore-container>

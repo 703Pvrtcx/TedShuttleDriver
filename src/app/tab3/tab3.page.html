@@ -1,0 +1,87 @@
+<ion-header  class="ion-no-border">
+  <ion-toolbar>
+   <div class="driver-header">
+      <ion-grid class="ion-no-padding">
+        <ion-row class="ion-no-padding ion-no-margin">
+          <ion-col size="8" class="driver-info-header">
+            @if (currentUser$ | async; as user) {
+              <ion-grid fixed>
+                <ion-row>
+                  <ion-col size="2" class="ion-" >
+                    <div class="initials">
+                      {{ driverInitials$ | async }}
+                    </div>
+                  </ion-col>
+                  <ion-col size="10" class="date-driver-name"> 
+                    <div class="date">{{today |  date: 'EEEE, dd MMM yyyy'  }}</div>
+                     <ion-text class="driver-name" color="dark">
+                      {{ user.displayName }}
+                    </ion-text>
+                  </ion-col>
+                </ion-row>
+              </ion-grid>
+            }
+          </ion-col>
+          <ion-col size="4" class="driver-info-header">
+            <div class="assigned">ASSIGNED VEHICLE</div>
+            <div class="car-name">Toyota Camry</div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+  </div>
+   <div class="cards">
+    <ion-grid class="ion-no-padding ion-no-margin">
+      <ion-row class="ion-no-padding ">
+        <ion-col size="3" *ngFor="let card of cards">
+          <div class="card" [style.background-color]="card.color">
+            <div class="title" [style.color]="card.txtColor">{{ card.name }}</div>
+            <div class="count" [style.color]="card.txtColor">{{ card.count }}</div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </div>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  @if (tripsViewModel$ | async; as state) {
+    @if (state.status === 'loading') {
+      <div class="trip-state ion-padding ion-text-center" role="status" aria-label="Loading today's trips">
+        <ion-spinner name="crescent"></ion-spinner>
+      </div>
+    } @else if (state.status === 'error') {
+      <ion-text color="danger" class="trip-state ion-padding">
+        <p>Unable to load trips.</p>
+        <small>{{ state.error }}</small>
+      </ion-text>
+    } @else {
+      @if (state.trips.length === 0) {
+        <div class="list-empty-state">
+          <ion-icon name="car-outline" aria-hidden="true"></ion-icon>
+          <h2>No trips today</h2>
+          <p>Trips scheduled for today will appear here.</p>
+        </div>
+      } @else {
+      <ion-list>
+        @for (trip of state.trips; track trip.id) {
+          <app-tab3-activetrip [activeTrip]="trip"></app-tab3-activetrip>
+        }
+      </ion-list>
+      }
+    }
+  }
+</ion-content>
+
+
+<style>
+ion-item{
+  --background: var(--app-card);
+  /* border-radius: 10px; */
+  /* padding: 4px 8px ; */
+  margin: 10px;
+  border: 2px solid var(--ion-color-secondary);
+  width: 100%;
+}
+
+</style> 

@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "ted-cms",
+    "prod": "ted-cms"
+  },
+  "targets": {},
+  "etags": {}
+}

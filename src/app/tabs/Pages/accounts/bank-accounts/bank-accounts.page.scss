@@ -1,0 +1,131 @@
+.page-shell {
+  --background: var(--app-surface);
+  color: var(--app-text);
+}
+
+ion-toolbar {
+  --background: var(--app-background);
+  --color: var(--app-text);
+}
+
+ion-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.content-card {
+  width: min(100% - 24px, 620px);
+  margin: 18px auto 0;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  padding: 8px 12px 14px;
+  box-shadow: var(--app-shadow-card);
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px 12px;
+}
+
+.list-heading h2 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 1.1rem;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--app-secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.account-list {
+  padding: 0;
+  background: transparent;
+}
+
+.mini-card {
+  margin: 0 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--app-border);
+  background: var(--app-card);
+  box-shadow: none;
+}
+
+ion-item {
+  --background: var(--app-card);
+  --color: var(--app-text);
+  --border-color: var(--app-border);
+}
+
+ion-input {
+  --color: var(--app-text);
+  --placeholder-color: var(--app-text-muted);
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.card-title {
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+.card-meta {
+  margin-top: 4px;
+  color: var(--app-text-muted);
+  font-size: 0.82rem;
+}
+
+.default-tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(216, 184, 80, 0.16);
+  color: var(--ion-color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+ion-button {
+  font-weight: 600;
+  text-transform: none;
+}
+
+.form-block {
+  margin-top: 10px;
+}
+
+.save-button {
+  margin-top: 16px;
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}
+
+.add-button,
+.save-button {
+  --background: var(--app-secondary);
+  --color: #111828;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.modal-content {
+  --background: var(--app-surface);
+}

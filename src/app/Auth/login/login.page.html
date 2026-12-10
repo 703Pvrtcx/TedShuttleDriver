@@ -1,0 +1,57 @@
+<!-- <ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/welcome"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sign in</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content [fullscreen]="true" class="auth-content">
+  <main class="auth-shell">
+    <div class="auth-intro">
+      <p class="eyebrow">{{ appName }}</p>
+      <h1>Welcome back</h1>
+      <p>Sign in to see the trips assigned to you.</p>
+    </div>
+
+    <ion-card class="auth-card">
+      <ion-card-content>
+        <form [formGroup]="loginForm" (ngSubmit)="submitLogin()">
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Email" label-placement="stacked" formControlName="email" type="email" autocomplete="email" placeholder="you@example.com" [disabled]="isSubmitting"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.controls.email.invalid && loginForm.controls.email.touched">
+            <small>{{ loginForm.controls.email.hasError('required') ? 'Email is required.' : 'Enter a valid email.' }}</small>
+          </ion-text>
+
+          <ion-item lines="none" class="field-item">
+            <ion-input label="Password" label-placement="stacked" formControlName="password" [type]="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="Your password" [disabled]="isSubmitting"></ion-input>
+            <!-- <ion-button fill="clear" slot="end" type="button" (click)="togglePasswordVisibility()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </ion-button> -->
+          </ion-item>
+          <ion-text color="danger" *ngIf="loginForm.controls.password.invalid && loginForm.controls.password.touched">
+            <small>{{ loginForm.controls.password.hasError('required') ? 'Password is required.' : 'Password must be at least 6 characters.' }}</small>
+          </ion-text>
+
+          <ion-text color="danger" class="form-message" *ngIf="errorMessage">
+            <p>{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-button expand="block" type="submit" class="submit-button" [disabled]="loginForm.invalid || isSubmitting">
+            @if (isSubmitting) {
+              <ion-spinner slot="start" name="crescent"></ion-spinner>
+              Signing in...
+            } @else {
+              Sign in
+            }
+          </ion-button>
+        </form>
+
+        <p class="switch-auth forgot-link"><a routerLink="/forgotpassword">Forgot password?</a></p>
+        <p class="switch-auth">New to {{ appName }}? <a routerLink="/register">Create an account</a></p>
+      </ion-card-content>
+    </ion-card>
+  </main>
+</ion-content>

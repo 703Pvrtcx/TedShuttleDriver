@@ -1,0 +1,139 @@
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 20%;
+  border: 1px solid var(--app-secondary);
+  color: var(--app-secondary);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.trips-content {
+  --background: var(--app-surface, #f8f9fa);
+  color: var(--app-text, #1f2937);
+}
+
+.driver-header {
+  color: var(--app-text, #1f2937);
+  background: var(--app-background, #ffffff);
+}
+
+.driver-info-header{
+  height: 60px;
+  padding: 10px;
+  .date-driver-name{
+    padding-left: 15px;
+   .date{
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--app-text-muted, #6b7280);
+    }
+    .driver-name{
+      padding-top: 15px;
+      font-size: 16px;
+      font-weight:bolder;
+      color: var(--app-text);
+    }
+  }
+
+  .assigned{
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight:lighter;
+    color: var(--app-text-light);
+  }
+  .car-name{
+    font-size: 14px;
+    font-weight:lighter;
+    margin-top: 5px;
+    color: var(--app-text, #1f2937);
+  }
+}
+.cards{
+  padding: 10px;
+  border-bottom: 1px solid var(--app-border);
+  .card{
+    // background-color: rgba(248, 194, 194, 0.349);
+    border: 1px solid var(--app-border);
+    margin: 3.5px;
+    border-radius: 10px;
+    padding: 8px;
+    .title{
+      font-size: 14px;
+      font-weight:600;
+      color: var(--app-text);
+    }
+    .count{
+      font-size: 20px;
+      font-weight:800;
+      color: var(--app-text);
+    }
+  }
+}
+
+p{
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--app-text-muted, #6b7280);
+}
+
+.trip-state {
+  display: block;
+  text-align: center;
+  color: var(--app-text-muted, #6b7280);
+}
+
+.trip-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.trip-state small {
+  display: block;
+  margin-top: 6px;
+  color: var(--app-text-muted, #6b7280);
+  font-size: 12px;
+}
+
+ion-accordion-group {
+  width: calc(100% - 24px);
+  margin: 12px;
+}
+
+ion-accordion {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--app-card);
+  box-shadow: var(--app-shadow-card);
+}
+
+.trip-accordion-header {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  --background: var(--app-card-hover);
+  --background-activated: var(--app-card-hover);
+  --background-focused: var(--app-card-hover);
+  --background-hover: var(--app-card-hover);
+  --color: var(--app-text);
+  --border-color: transparent;
+}
+
+ion-accordion ion-label,
+ion-accordion ion-text {
+  color: var(--app-text);
+  font-weight: 700;
+}
+
+ion-accordion [slot='content'] {
+  width: 100%;
+  overflow: hidden;
+  background: var(--app-surface);
+}

@@ -1,0 +1,142 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+:root {
+  /* =========================================================
+     LIGHT THEME
+     ========================================================= */
+
+  /* Brand */
+  --app-primary: #34353a;
+  --app-secondary: #d8b850;
+  --app-success: #2e7d32;
+  --app-danger: #d32f2f;
+  --app-warning: #f59e0b;
+  --app-info: #2563eb;
+
+  /* Backgrounds */
+  --app-background: #ffffff;
+  --app-surface: #f8f9fa;
+  --app-card: #ffffff;
+  --app-card-hover: #f3f4f6;
+
+  /* Text */
+  --app-text: #1f2937;
+  --app-text-muted: #6b7280;
+  --app-text-light: #9ca3af;
+
+  /* Borders */
+  --app-border: #e5e7eb;
+  --app-divider: #e5e7eb;
+
+  /* Shadows */
+  --app-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --app-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  /* Inputs */
+  --app-input-background: #ffffff;
+  --app-input-border: #d1d5db;
+
+   /* Controls */
+   --app-button-radius: 20px;
+
+  /* =========================================================
+     IONIC
+     ========================================================= */
+
+  --ion-background-color: var(--app-background);
+  --ion-text-color: var(--app-text);
+
+  --ion-color-primary: #d8b850;
+  --ion-color-secondary: #111828;
+  --ion-color-success: var(--app-success);
+  --ion-color-danger: var(--app-danger);
+  --ion-color-warning: var(--app-warning);
+  --ion-color-medium: #6b7280;
+  --ion-color-light: #f3f4f6;
+
+  --ion-toolbar-background: var(--app-background);
+  --ion-toolbar-color: var(--app-text);
+
+  --ion-item-background: var(--app-card);
+  --ion-item-color: var(--app-text);
+
+  --ion-card-background: var(--app-card);
+    --ion-card-shadow: var(--app-shadow-card);
+
+
+  --ion-border-color: var(--app-border);
+
+  --ion-input-background: var(--app-input-background);
+}
+
+
+/* =========================================================
+   DARK THEME
+   ========================================================= */
+
+body.dark-mode {
+
+    /* Brand */
+   --app-primary: #101a2a;
+   --app-secondary: #d8b850;
+    --app-success: #4caf50;
+    --app-danger: #ef5350;
+    --app-warning: #fbbf24;
+    --app-info: #60a5fa;
+
+    /* Backgrounds */
+   --app-background: #0f1928;
+   --app-surface: #1c2939;
+   --app-card: #202d3e;
+   --app-card-hover: #29384b;
+
+    /* Text */
+    --app-text: #f3f4f6;
+    --app-text-muted: #9ca3af;
+    --app-text-light: #6b7280;
+
+    /* Borders */
+   --app-border: #2d3a4c;
+   --app-divider: #2d3a4c;
+
+    /* Shadows */
+    --app-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --app-shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+    /* Inputs */
+   --app-input-background: #202d3e;
+   --app-input-border: #3b4b60;
+
+    /* =======================================================
+       IONIC
+       ======================================================= */
+
+    --ion-background-color: var(--app-background);
+    --ion-text-color: var(--app-text);
+
+   --ion-color-primary: #d8b850;
+   --ion-color-secondary: #1c2939;
+    --ion-color-success: var(--app-success);
+    --ion-color-danger: var(--app-danger);
+    --ion-color-warning: var(--app-warning);
+    --ion-color-medium: #9ca3af;
+   --ion-color-light: #29384b;
+
+    /* Toolbar */
+    --ion-toolbar-background: var(--app-surface);
+    --ion-toolbar-color: var(--app-text);
+
+    /* Items */
+    --ion-item-background: var(--app-card);
+    --ion-item-color: var(--app-text);
+
+    /* Cards */
+    --ion-card-background: var(--app-card);
+
+    /* Borders */
+    --ion-border-color: var(--app-border);
+
+    /* Inputs */
+    --ion-input-background: var(--app-input-background);
+}
+

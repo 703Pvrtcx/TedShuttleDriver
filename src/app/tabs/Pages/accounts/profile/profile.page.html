@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/accounts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-shell">
+  <div class="content-card">
+    <div class="list-heading">
+      <div>
+        <p class="eyebrow">Account details</p>
+        <h2>{{ profile.fullName }}</h2>
+      </div>
+      <ion-button size="small" class="add-button" (click)="openEditProfile()">Edit</ion-button>
+    </div>
+
+    <ion-list lines="full">
+      <ion-item><ion-label><span>Email</span><strong>{{ profile.email }}</strong></ion-label></ion-item>
+      <ion-item><ion-label><span>Phone</span><strong>{{ profile.phone }}</strong></ion-label></ion-item>
+      <ion-item><ion-label><span>City</span><strong>{{ profile.city }}</strong></ion-label></ion-item>
+      <ion-item><ion-label><span>Employee ID</span><strong>{{ profile.employeeId }}</strong></ion-label></ion-item>
+    </ion-list>
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="isEditModalOpen" (didDismiss)="onModalDidDismiss()">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Edit profile</ion-title>
+        <ion-buttons slot="end"><ion-button (click)="closeEditProfile()" [disabled]="isSubmitting">Cancel</ion-button></ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="page-shell modal-content">
+      <div class="content-card">
+        @if (errorMessage) {
+          <ion-item color="danger"><ion-label>{{ errorMessage }}</ion-label></ion-item>
+        }
+        <ion-item><ion-label position="stacked">Full name</ion-label><ion-input [(ngModel)]="profile.fullName" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Email</ion-label><ion-input type="email" [(ngModel)]="profile.email" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Phone</ion-label><ion-input [(ngModel)]="profile.phone" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">City</ion-label><ion-input [(ngModel)]="profile.city" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-item><ion-label position="stacked">Employee ID</ion-label><ion-input [(ngModel)]="profile.employeeId" [disabled]="isSubmitting"></ion-input></ion-item>
+        <ion-button expand="block" class="save-button" (click)="saveProfile()" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Updating...' : 'Save profile' }}
+        </ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
