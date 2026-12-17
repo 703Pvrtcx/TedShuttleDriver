@@ -1,5 +1,5 @@
 {
-  "name": "harmony-driver",
+  "name": "ted-drive",
   "version": "2.21",
   "author": "team-partco",
   "homepage": "https://ionicframework.com/",
@@ -28,6 +28,7 @@
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "8.0.3",
     "@ionic/angular": "^9.0.0",
+    "axios": "^1.22.0",
     "firebase": "^12.19.0",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",

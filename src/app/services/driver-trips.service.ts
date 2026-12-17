@@ -46,7 +46,10 @@ export interface DriverTrip {
   formattedTripDate?: string;
   tripValue?: number;
   updatedAt?: unknown;
-  updatedBy?: { name: string; id: string };
+  updatedBy?: { name: string; id: string; role?: string };
+  declineReason?: string;
+  rejectedAt?: unknown;
+  rejectedBy?: string;
   voucherNumber?: string;
   [key: string]: unknown;
 }
@@ -78,7 +81,6 @@ export class DriverTripsService {
     return new Intl.DateTimeFormat('en-GB', {
       day: '2-digit',
       month: 'short',
-      timeZone: 'UTC',
       weekday: 'short',
       year: 'numeric',
     }).format(new Date(timestamp.seconds * 1000));

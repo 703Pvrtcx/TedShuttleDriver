@@ -36,7 +36,7 @@
                 </ion-col>
                 <ion-col size="4">
                   <div class="summary-meta">
-                    <ion-badge [ngClass]="getStatusClass(trip.status)">{{ trip.status || 'Pending' }}</ion-badge>
+                    <ion-badge [ngClass]="getStatusClass(trip.status)">{{ getTripStatusLabel(trip.status) }}</ion-badge>
                   </div>
                 </ion-col>
               </ion-row>
@@ -74,12 +74,20 @@
               }
               @if (canStartPickup(trip)) {
                 <ion-button fill="solid" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'enroute-to-pickup')">
-                  To pickup
+                  On the way to pickup
+                </ion-button>
+              }
+              @if (canShowPickupStartMessage(trip)) {
+                <p class="status-error">{{ getPickupStartMessage(trip) }}</p>
+              }
+              @if (canArriveAtPickup(trip)) {
+                <ion-button fill="solid" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'arrived-at-pickup')">
+                  Arrived at pickup
                 </ion-button>
               }
               @if (canStartDestination(trip)) {
                 <ion-button fill="solid" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'in-progress')">
-                  To destination
+                  On the way to destination
                 </ion-button>
               }
               @if (canMarkNoShow(trip)) {
@@ -93,7 +101,7 @@
                 </ion-button>
               }
               @if (canDecline(trip)) {
-                <ion-button fill="outline" color="danger" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'declined', 'This will decline the trip assignment.')">
+                <ion-button fill="outline" color="danger" class="workflow-button" [disabled]="updatingStatus" (click)="updateTripStatus(trip, 'declined')">
                   Decline
                 </ion-button>
               }
@@ -117,6 +125,9 @@
               <ion-button fill="solid" class="action-button neutral" [href]="getGoogleMapsUrl(trip)" target="_blank" rel="noopener noreferrer">
                 <ion-icon slot="start" name="navigate"></ion-icon>
                 Navigate
+              </ion-button>
+              <ion-button fill="solid" class="action-button neutral" [routerLink]="['/tabs/tab3/trips/chat', trip.id]">
+                Chat with Dispatch
               </ion-button>
             </div>
           </div>
@@ -185,7 +196,7 @@
                 <ion-col size="6">
                   <div class="detail-item">
                     <span class="label">Status</span>
-                    <strong>{{ trip.status || 'Pending' }}</strong>
+                    <strong>{{ getTripStatusLabel(trip.status) }}</strong>
                   </div>
                 </ion-col>
                 <ion-col size="12">

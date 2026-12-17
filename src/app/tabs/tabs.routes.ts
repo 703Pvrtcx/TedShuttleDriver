@@ -59,6 +59,11 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./../tab3/Pages/trip-details/trip-details.page').then((m) => m.TripDetailsPage),
           },
+          {
+            path: 'trips/chat/:id',
+            loadComponent: () =>
+              import('./../tab3/Pages/trip-chat/trip-chat.page').then((m) => m.TripChatPage),
+          },
         ]
       },
       {

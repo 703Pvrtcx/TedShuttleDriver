@@ -133,23 +133,41 @@ service cloud.firestore {
 
       // Admin / back-office manage bookings
       allow create: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
-      allow update: if isAdmin() || isDispatchCoordinator() || isBookingAgent();
+      allow update: if (isAdmin() || isDispatchCoordinator() || isBookingAgent())
+        && (
+          request.resource.data.status != 'cancelled' ||
+          resource.data.status == 'cancelled' ||
+          (
+            request.resource.data.cancellationReason is string &&
+            request.resource.data.cancellationReason.size() > 0 &&
+            request.resource.data.cancellationReason.size() <= 500
+          )
+        );
 
-      // Drivers can change status (any allowed status) on their assigned trips
-      // and optionally update startingLocation in the same write.
+      // Drivers can advance trips one stage at a time. Trip starts are limited
+      // to one hour before the scheduled pickup.
       allow update: if isTripDriver()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
           ['status', 'updatedAt', 'updatedBy', 'startingLocation']
         )
+        && request.resource.data.updatedBy.id == request.auth.uid
+        && request.resource.data.updatedBy.role == 'driver'
         && (
-          request.resource.data.status == 'pending' ||
-          request.resource.data.status == 'confirmed' ||
-          request.resource.data.status == 'enroute-to-pickup' ||
-          request.resource.data.status == 'arrived-at-pickup' ||
-          request.resource.data.status == 'in-progress' ||
-          request.resource.data.status == 'completed' ||
-          request.resource.data.status == 'cancelled' ||
-          request.resource.data.status == 'no-show'
+          ((resource.data.status == 'pending' || resource.data.status == 'awaiting')
+            && request.resource.data.status == 'confirmed') ||
+          ((resource.data.status == 'confirmed' || resource.data.status == 'accepted')
+            && request.resource.data.status == 'enroute-to-pickup'
+            && resource.data.tripDate is timestamp
+            && request.time >= resource.data.tripDate - duration.value(1, 'h')) ||
+          ((resource.data.status == 'enroute-to-pickup' || resource.data.status == 'e-to_pickup' || resource.data.status == 'en route to pickup')
+            && request.resource.data.status == 'arrived-at-pickup') ||
+          ((resource.data.status == 'arrived-at-pickup' || resource.data.status == 'arrived')
+            && (request.resource.data.status == 'in-progress' || request.resource.data.status == 'no-show')) ||
+          ((resource.data.status == 'enroute-to-pickup' || resource.data.status == 'e-to_pickup' || resource.data.status == 'en route to pickup')
+            && request.resource.data.status == 'no-show') ||
+          ((resource.data.status == 'in-progress' || resource.data.status == 'in progress' ||
+            resource.data.status == 'enroute-to-destination' || resource.data.status == 'enroute to destination' ||
+            resource.data.status == 'enroute to dropoff') && request.resource.data.status == 'completed')
         );
 
       // Drivers can unassign themselves from trips (reject)
@@ -162,12 +180,15 @@ service cloud.firestore {
           'vehicleName',
           'rejectedAt',
           'rejectedBy',
+          'declineReason',
           'updatedAt',
           'updatedBy',
         ])
         && (
           resource.data.status == 'pending' ||
+          resource.data.status == 'awaiting' ||
           resource.data.status == 'confirmed' ||
+          resource.data.status == 'accepted' ||
           resource.data.status == 'enroute-to-pickup' ||
           resource.data.status == 'arrived-at-pickup'
         )
@@ -175,7 +196,14 @@ service cloud.firestore {
         && request.resource.data.driverId == null
         && request.resource.data.driverName == null
         && request.resource.data.vehicleId == null
-        && request.resource.data.vehicleName == null;
+        && request.resource.data.vehicleName == null
+        && request.resource.data.declineReason is string
+        && request.resource.data.declineReason.size() > 0
+        && request.resource.data.declineReason.size() <= 500
+        && request.resource.data.rejectedBy == request.auth.uid
+        && request.resource.data.rejectedAt is timestamp
+        && request.resource.data.updatedBy.id == request.auth.uid
+        && request.resource.data.updatedBy.role == 'driver';
 
       // Allow updating chat-related fields for messaging (back-office)
       allow update: if (isAdmin() || isDispatchCoordinator() || isBookingAgent())

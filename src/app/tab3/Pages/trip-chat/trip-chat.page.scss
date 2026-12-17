@@ -1,0 +1,56 @@
+.chat-content {
+  --background: var(--app-surface);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.message {
+  align-self: flex-start;
+  max-width: 82%;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--app-card, var(--app-surface));
+  color: var(--app-text);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.message.own-message {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px;
+  background: var(--app-primary);
+  color: #fff;
+}
+
+.message p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message time {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+  text-align: right;
+}
+
+.empty-message,
+.chat-error {
+  padding: 20px;
+  text-align: center;
+  color: var(--app-text-muted);
+}
+
+.chat-error {
+  color: var(--ion-color-danger);
+}
+
+.composer {
+  --background: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+}

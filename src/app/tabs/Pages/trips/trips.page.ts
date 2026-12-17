@@ -11,6 +11,7 @@ import { map } from 'rxjs';
 import { ActiveTripComponent } from '../../Components/activetrip/activetrip.component';
 import { AuthService } from '../../../services/auth-service';
 import { DriverTrip, DriverTripsService } from '../../../services/driver-trips.service';
+import { TripsService } from '../../../services/trips.service';
 // import { ActiveTripComponent } from './activetrip/activetrip.component';
 // import { AuthService } from '../services/auth-service';
 // import { DriverTripsService } from '../services/driver-trips.service';
@@ -123,7 +124,7 @@ export class TripsPage implements OnInit {
         txtColor: 'brown'    },
     ];
     today: Date = new Date();
-  constructor() {
+  constructor(private tripsService: TripsService) {
     addIcons({ carOutline });
     this.currentUser$.subscribe((user) => {
       if (!user && !this.redirectingToWelcome) {
@@ -141,6 +142,9 @@ export class TripsPage implements OnInit {
   }
 
   ngOnInit() {
+    this.tripsService.getTrips().subscribe((trips) => {
+      console.log('Trips:', trips);
+    });
   }
 
   private groupTripsByMonth(trips: DriverTrip[]): TripMonthGroup[] {
@@ -150,12 +154,11 @@ export class TripsPage implements OnInit {
       const timestamp = trip.tripDate?.seconds;
       const date = typeof timestamp === 'number' ? new Date(timestamp * 1000) : null;
       const key = date
-        ? `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`
+        ? `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`
         : 'pending';
       const label = date
         ? new Intl.DateTimeFormat('en-GB', {
             month: 'long',
-            timeZone: 'UTC',
             year: 'numeric',
           }).format(date)
         : 'Date pending';

@@ -129,9 +129,9 @@ export class Tab3Page {
     }
 
     const currentDate = new Date();
-    return tripDate.getUTCFullYear() === currentDate.getFullYear()
-      && tripDate.getUTCMonth() === currentDate.getMonth()
-      && tripDate.getUTCDate() === currentDate.getDate();
+    return tripDate.getFullYear() === currentDate.getFullYear()
+      && tripDate.getMonth() === currentDate.getMonth()
+      && tripDate.getDate() === currentDate.getDate();
   }
 
   private compareDepartureTimes(firstTrip: DriverTrip, secondTrip: DriverTrip): number {

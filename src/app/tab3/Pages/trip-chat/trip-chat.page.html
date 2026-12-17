@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="['/tabs/tab3/trips/details', (tripId$ | async)]" aria-label="Back to trip">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Chat with Dispatch</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chat-content">
+  <section class="messages">
+    @if (messages$ | async; as messages) {
+      @if (messages.length === 0) {
+        <p class="empty-message">No messages yet. Send dispatch a message about this trip.</p>
+      }
+      @for (message of messages; track message.id) {
+        <article class="message" [class.own-message]="message.senderId === currentDriverId">
+          @if (message.senderId !== currentDriverId) {
+            <strong>{{ message.senderName || 'Dispatch' }}</strong>
+          }
+          <p>{{ message.text }}</p>
+          <time>{{ formatTime(message.createdAt) }}</time>
+        </article>
+      }
+    }
+    @if (error) {
+      <p class="chat-error" role="alert">{{ error }}</p>
+    }
+  </section>
+</ion-content>
+
+<ion-toolbar class="composer">
+  <ion-item lines="none">
+    <ion-textarea
+      [(ngModel)]="draft"
+      placeholder="Type a message"
+      [maxlength]="500"
+      [autoGrow]="true"
+      [disabled]="sending">
+    </ion-textarea>
+    <ion-button slot="end" [disabled]="sending || !draft.trim()" (click)="sendMessage()">
+      Send
+    </ion-button>
+  </ion-item>
+</ion-toolbar>
