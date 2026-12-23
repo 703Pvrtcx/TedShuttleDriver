@@ -1,0 +1,10 @@
+  ion-tab {
+    --background: var(--ion-color-secondary);
+    --color: var(--ion-color-light);
+    ion-tab-bar {
+      --background: var(--ion-color-primary);
+      ion-tab-button{
+        --background: var(--ion-color-primary);
+      }
+    }
+  }

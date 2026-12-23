@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/accounts"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sub Contract</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="subcontract-page">
+  <ion-tabs>
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="drivers">
+        <ion-icon name="people-outline"></ion-icon>
+        <ion-label>Drivers</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="vehicles">
+        <ion-icon name="car-outline"></ion-icon>
+        <ion-label>Vehicles</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="settings">
+        <ion-icon name="settings-outline"></ion-icon>
+        <ion-label>Settings</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+
+    <ion-tab tab="drivers">
+      <ng-template>
+        <h1>Drivers</h1>
+        <!-- <app-subcontract-drivers></app-subcontract-drivers> -->
+      </ng-template>
+    </ion-tab>
+
+    <ion-tab tab="vehicles">
+      <ng-template> 
+        <h1>Vehicles</h1>
+        <!-- <app-subcontract-vehicles></app-subcontract-vehicles> -->
+      </ng-template>
+    </ion-tab>
+
+    <ion-tab tab="settings">
+      <ng-template>
+        <h1>Settings</h1>
+        <!-- <app-subcontract-settings></app-subcontract-settings> -->
+      </ng-template>
+    </ion-tab>
+    
+  </ion-tabs>
+</ion-content>

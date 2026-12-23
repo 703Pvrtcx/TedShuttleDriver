@@ -12,7 +12,7 @@
           <div class="avatar">{{ profile.fullName.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase() }}</div>
           <div class="profile-copy">
             <h2>{{ profile.fullName }}</h2>
-            <p>{{ profile.employeeId }}</p>
+            <p >{{ profile.isSubcontract ? 'Subcontractor' : 'Employee' }}</p>
           </div>
         </div>
       </ion-card-content>
@@ -20,6 +20,24 @@
 
     <div class="account-section-nav">
       @for (section of accountSections; track section.route) {
+        <ion-card class="account-link-card" [routerLink]="section.route">
+          <ion-card-content>
+            <div class="account-link-row">
+              <div class="account-link-icon">
+                <ion-icon [name]="section.icon" aria-hidden="true"></ion-icon>
+              </div>
+              <div class="account-link-copy">
+                <h3>{{ section.title }}</h3>
+                <p>{{ section.description }}</p>
+              </div>
+              <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </div>
+      <div class="account-section-nav" *ngIf="profile.isSubcontract">
+      @for (section of accountSectionsIsSubcontract; track section.route) {
         <ion-card class="account-link-card" [routerLink]="section.route">
           <ion-card-content>
             <div class="account-link-row">

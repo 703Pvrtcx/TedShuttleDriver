@@ -39,6 +39,7 @@ export const routes: Routes = [
         path: 'accounts/settings',
         loadComponent: () => import('./Pages/accounts/settings/settings.page').then((m) => m.SettingsPage),
       },
+   
       {
         path: 'tab1',
         loadComponent: () =>
@@ -73,6 +74,8 @@ export const routes: Routes = [
       },
     ],
   },
+
+  
   {
     path: '',
     redirectTo: '/tabs/tab3',
@@ -133,5 +136,9 @@ export const routes: Routes = [
   {
     path: 'notifications',
     loadComponent: () => import('./Pages/notifications/notifications.page').then( m => m.NotificationsPage)
+  },
+  {
+    path: 'tabs/accounts/subcontract',
+    loadComponent: () => import('./Pages/accounts/subcontract/subcontract.page').then( m => m.SubcontractPage)
   },
 ];

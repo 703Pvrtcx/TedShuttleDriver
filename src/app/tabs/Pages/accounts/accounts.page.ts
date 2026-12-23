@@ -24,8 +24,9 @@ import {
   trashOutline, chevronForward } from 'ionicons/icons';
 import { AuthService } from '../../../services/auth-service';
 import { FirebaseService } from '../../../services/firebase.service';
+import { LoadingService } from '../../../services/loading.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, of, switchMap } from 'rxjs';
+import { of, retry, switchMap, timer } from 'rxjs';
 
 interface DriverProfile {
   fullName: string;
@@ -33,6 +34,7 @@ interface DriverProfile {
   phone: string;
   city: string;
   employeeId: string;
+  isSubcontract: boolean;
 }
 
 interface BankAccount {
@@ -41,6 +43,7 @@ interface BankAccount {
   accountName: string;
   accountNumber: string;
   isDefault: boolean;
+  isSubcontractor: boolean;
 }
 
 interface Vehicle {
@@ -80,6 +83,7 @@ interface CompletedTrip {
 export class AccountsPage implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly firebaseService = inject(FirebaseService);
+  private readonly loadingService = inject(LoadingService);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
@@ -87,9 +91,13 @@ export class AccountsPage implements OnInit {
   readonly accountSections = [
     { title: 'Profile', route: '/tabs/accounts/profile', description: 'Edit your account details', icon: 'person-outline' },
     { title: 'Bank accounts', route: '/tabs/accounts/bank-accounts', description: 'Manage salary and payout accounts', icon: 'card-outline' },
-    { title: 'Vehicles', route: '/tabs/accounts/vehicles', description: 'Add or update assigned vehicles', icon: 'car-outline' },
     { title: 'My trips', route: '/tabs/accounts/trips', description: 'Completed trips and exports', icon: 'document-text-outline' },
     { title: 'Settings', route: '/tabs/accounts/settings', description: 'Theme and preferences', icon: 'moon-outline' },
+  ];
+
+  readonly accountSectionsIsSubcontract = [
+    { title: 'Assigned Trips', route: '/tabs/accounts/assigned-trips', description: 'Add or update assigned vehicles', icon: 'car-outline' },
+    { title: 'Manage Subcontract', route: '/tabs/accounts/subcontract', description: 'Manage drivers and vehicles', icon: 'car-outline' },
   ];
 
   profile: DriverProfile = {
@@ -98,6 +106,7 @@ export class AccountsPage implements OnInit {
     phone: '',
     city: '',
     employeeId: '',
+    isSubcontract: false,
   };
   ngOnInit(): void {
     addIcons({
@@ -116,25 +125,33 @@ export class AccountsPage implements OnInit {
     this.authService.currentUser$.pipe(
       switchMap((user) => {
         if (!user) {
+          this.hideLoading();
           return of(null);
         }
 
+        void this.loadingService.show('Loading subcontractor information...').catch((error: unknown) => {
+          console.error('Failed to present loading overlay', error);
+        });
         return this.firebaseService
           .getDocument<Partial<DriverProfile> & { displayName?: string; name?: string }>('users', user.uid)
           .pipe(
-            catchError(() => of(null)),
+            retry({ delay: () => timer(30_000) }),
             switchMap((profile) => of({ user, profile })),
           );
       }),
       takeUntilDestroyed(this.destroyRef),
     ).subscribe((result) => {
       if (!result) {
-        this.profile = { fullName: '', email: '', phone: '', city: '', employeeId: '' };
+        this.profile = { fullName: '', email: '', phone: '', city: '', employeeId: '', isSubcontract: false };
         this.changeDetectorRef.markForCheck();
         return;
       }
 
       const { user, profile } = result;
+      if (!profile) {
+        return;
+      }
+
       this.profile = {
         ...this.profile,
         fullName: profile?.fullName || profile?.displayName || profile?.name || user.displayName || '',
@@ -142,8 +159,26 @@ export class AccountsPage implements OnInit {
         phone: profile?.phone || user.phoneNumber || '',
         city: profile?.city || '',
         employeeId: profile?.employeeId || '',
+        isSubcontract: profile?.isSubcontract || false,
       };
+
+
+      
       this.changeDetectorRef.markForCheck();
+      console.log('Fetched profile:', this.profile);
+      this.hideLoading();
+
+    }, (error: unknown) => {
+      console.error('Failed to load driver profile', error);
+      this.hideLoading();
+    });
+
+    this.destroyRef.onDestroy(() => this.hideLoading());
+  }
+
+  private hideLoading(): void {
+    void this.loadingService.hide().catch((error: unknown) => {
+      console.error('Failed to dismiss loading overlay', error);
     });
   }
 

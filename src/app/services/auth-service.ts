@@ -45,7 +45,6 @@ export class AuthService {
           subscriber.error(error);
         }
       );
-
       return unsubscribe;
     });
 
